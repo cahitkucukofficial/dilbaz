@@ -194,8 +194,12 @@ main{min-height:0;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch}
 
 #lesson{touch-action:pan-y;will-change:transform}
 html,body,button,#app{touch-action:manipulation;-webkit-text-size-adjust:100%}
-#lesson.on{animation:lin .3s cubic-bezier(.2,.85,.25,1)}
-#lesson.out{animation:lout .23s cubic-bezier(.4,0,.8,.4) forwards}
+#lesson.on{animation:lin .45s cubic-bezier(.32,.72,0,1);box-shadow:-10px 0 40px rgba(10,16,30,.22)}
+#lesson.out{animation:lout .4s cubic-bezier(.32,.72,0,1) forwards}
+#app:has(#lesson.on:not(.out)) :is(#view,#top,#tabs){animation:pin .45s cubic-bezier(.32,.72,0,1) forwards}
+#app:has(#lesson.out) :is(#view,#top,#tabs){animation:pout .4s cubic-bezier(.32,.72,0,1) forwards}
+@keyframes pin{from{transform:none}to{transform:translateX(-26%)}}
+@keyframes pout{from{transform:translateX(-26%)}to{transform:none}}
 @keyframes lin{from{transform:translateX(100%)}to{transform:none}}
 @keyframes lout{from{transform:none}to{transform:translateX(100%)}}
 .swsh{position:absolute;inset:0;z-index:20;background:rgba(10,16,30,.45);display:flex;align-items:flex-end;animation:swf .2s}
@@ -434,7 +438,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.25.5';
+const VER='1.25.6';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -755,7 +759,7 @@ function openLesson(id){
  const c=pr?0:(S.crowns[id]||0),lv=pr?2:Math.min(3,c+1),qq=makeQs(l,lv);L={l,lv:pr?0:lv,qs:qq,i:0,total:qq.length,ok:0,first:0,sel:null,state:'ask',built:[],bank:[],mt:null,matched:[],wrongTried:false};
  $('#lesson').classList.add('on');showQ();
 }
-let HT=0;function hideLesson(){const l=$('#lesson'),t=++HT;l.classList.add('out');setTimeout(()=>{if(t===HT){l.classList.remove('on','out');l.style.cssText=''}},230)}
+let HT=0;function hideLesson(){const l=$('#lesson'),t=++HT;l.classList.add('out');setTimeout(()=>{if(t===HT){l.classList.remove('on','out');l.style.cssText=''}},400)}
 function closeLesson(){L=null;W=null;hideLesson();render()}
 function head(){
  return `<div class="lh"><button class="x-btn" data-act="quit" aria-label="Dersten çık">✕</button><div class="bar"><i style="width:${L.ok/L.total*100}%"></i></div>${L.lv?`<span class="lvl">Seviye ${L.lv}</span>`:''}<span class="stat heart">${HEART}${S.hearts}</span></div>`;
@@ -1094,14 +1098,14 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigat
  });
  function end(){
   if(!on)return;on=false;const v=dx/Math.max(1,Date.now()-t0);
-  l.style.transition='transform .2s cubic-bezier(.2,.85,.25,1)';
+  l.style.transition='transform .34s cubic-bezier(.32,.72,0,1)';
   if(dx>w*.33||(v>.6&&dx>60)){
    l.style.transform='translateX(100%)';
    setTimeout(()=>{const xb=l.querySelector('.x-btn');const need=xb&&NEED.includes(xb.dataset.act);
     if(need){l.style.transition='none';l.style.transform='';ask()}
     else{leave();if(!l.classList.contains('out')){l.style.cssText=''}else{l.style.visibility='hidden'}}},200);
   }else{
-   l.style.transform='';setTimeout(()=>{l.style.cssText=''},210);
+   l.style.transform='';setTimeout(()=>{l.style.cssText=''},350);
   }
  }
  l.addEventListener('pointerup',end);l.addEventListener('pointercancel',end);
