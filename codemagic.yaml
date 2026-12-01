@@ -128,5 +128,26 @@ workflows:
           xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$CM_BUILD_DIR/xcodebuild.log"
+      - name: Simulatorde ac, cokme ve gunluk kayitlarini topla
+        ignore_failure: true
+        script: |
+          mkdir -p "$CM_BUILD_DIR/cokme"
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -name App.app -path "*Debug-iphonesimulator*" | head -1)
+          echo "APP=$APP" | tee "$CM_BUILD_DIR/cokme/ozet.txt"
+          plutil -p "$APP/Info.plist" > "$CM_BUILD_DIR/cokme/Info.plist.txt" 2>&1 || true
+          ls -R "$APP" | head -80 > "$CM_BUILD_DIR/cokme/paket-icerigi.txt" 2>&1 || true
+          UDID=$(xcrun simctl list devices available | grep -m1 "iPhone" | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')
+          echo "UDID=$UDID" | tee -a "$CM_BUILD_DIR/cokme/ozet.txt"
+          xcrun simctl boot "$UDID" || true
+          sleep 15
+          xcrun simctl install "$UDID" "$APP" 2>&1 | tee -a "$CM_BUILD_DIR/cokme/ozet.txt"
+          xcrun simctl launch --console "$UDID" com.hudhudapps.dilbaz > "$CM_BUILD_DIR/cokme/konsol.txt" 2>&1 &
+          sleep 25
+          xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "App" OR eventMessage CONTAINS "dilbaz" OR eventMessage CONTAINS "Capacitor"' > "$CM_BUILD_DIR/cokme/gunluk.txt" 2>&1 || true
+          cp ~/Library/Logs/DiagnosticReports/* "$CM_BUILD_DIR/cokme/" 2>/dev/null || true
+          xcrun simctl listapps "$UDID" 2>/dev/null | grep -i -A3 dilbaz >> "$CM_BUILD_DIR/cokme/ozet.txt" || true
+          xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -i "dilbaz" >> "$CM_BUILD_DIR/cokme/ozet.txt" || true
+          xcrun simctl io "$UDID" screenshot "$CM_BUILD_DIR/cokme/ekran.png" || true
     artifacts:
       - xcodebuild.log
+      - cokme/*
