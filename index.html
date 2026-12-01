@@ -437,7 +437,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.25.8';
+const VER='1.25.9';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -822,7 +822,7 @@ function resolve(good){
  sfx(good?'ok':'no');
  if(good){L.ok++;if(!q.retry)L.first++;L.state='good'}
  else{S.hearts=Math.max(0,S.hearts-1);L.state='bad';if(!q.retry&&q.t!=='match')L.qs.push({...q,retry:true});save()}
- const bar=document.querySelector('.bar i'),hs=document.querySelector('.lh .heart');
+ const bar=document.querySelector('#lesson .bar i'),hs=document.querySelector('#lesson .lh .heart');
  if(bar)bar.style.width=L.ok/L.total*100+'%';if(hs)hs.innerHTML=HEART+S.hearts;
  paintFoot();
 }
@@ -854,7 +854,7 @@ function check(){
  const q=L.qs[L.i];
  if(q.t==='type'){const i=$('#ti');if(i)i.disabled=true;resolve(fold(L.typed)===fold(q.ans));return}
  if(q.t==='mc'){
-  const o=document.querySelectorAll('.opt'),ok=q.opts[L.sel]===q.ans;
+  const o=document.querySelectorAll('#lesson .opt'),ok=q.opts[L.sel]===q.ans;
   o.forEach((e,k)=>{e.disabled=true;if(q.opts[k]===q.ans)e.classList.add('ok');else if(k===L.sel)e.classList.add('no');e.classList.remove('sel')});
   resolve(ok);
  }else{
@@ -1047,7 +1047,7 @@ document.addEventListener('click',e=>{
  if(d.act==='skipq'){L.ok++;next();return}
  const q=L.qs[L.i];
  if(d.opt!==undefined&&L.state==='ask'){
-  L.sel=+d.opt;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===t));paintFoot();return}
+  L.sel=+d.opt;document.querySelectorAll('#lesson .opt').forEach(x=>x.classList.toggle('sel',x===t));paintFoot();return}
  if(d.w!==undefined&&q.t==='build'&&L.state==='ask'){L.built.push(+d.w);paintBuild();paintFoot();return}
  if(d.un!==undefined&&L.state==='ask'){L.built=L.built.filter(k=>k!==+d.un);paintBuild();paintFoot();return}
  if(d.m&&q.t==='match'&&L.state==='ask'){
@@ -1055,11 +1055,11 @@ document.addEventListener('click',e=>{
   const en=d.m==='l'?d.w:L.mt.w,tr=d.m==='r'?d.w:L.mt.w;
   const ok=q.pairs.some(p=>p[0]===en&&p[1]===tr);
   if(ok){L.matched.push(en,tr);L.mt=null;paintMatch();
-   if(L.matched.length===8){L.state=L.fail?'good':'good';L.ok++;L.first+=L.fail?0:1;const bar=document.querySelector('.bar i');bar.style.width=L.ok/L.total*100+'%';
+   if(L.matched.length===8){L.state=L.fail?'good':'good';L.ok++;L.first+=L.fail?0:1;const bar=document.querySelector('#lesson .bar i');bar.style.width=L.ok/L.total*100+'%';
     const f=$('#lf');f.className='lf good';f.innerHTML='<div class="mf" style="color:var(--brand)">'+bird(46,'happy',3)+'<div class="fb" style="margin:0">Harika!</div></div><button class="btn good" data-act="next">Devam</button>'}
   }else{
    L.fail=true;L.mt=null;if(!S.weak.includes(en))S.weak.push(en);S.hearts=Math.max(0,S.hearts-1);save();paintMatch();
-   t.classList.add('shake');document.querySelector('.lh .heart').innerHTML=HEART+S.hearts;
+   t.classList.add('shake');document.querySelector('#lesson .lh .heart').innerHTML=HEART+S.hearts;
    if(S.hearts<=0){setTimeout(()=>{L=null;showOut()},500)}
   }
  }
