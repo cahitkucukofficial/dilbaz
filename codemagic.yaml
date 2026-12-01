@@ -148,6 +148,11 @@ workflows:
           xcrun simctl listapps "$UDID" 2>/dev/null | grep -i -A3 dilbaz >> "$CM_BUILD_DIR/cokme/ozet.txt" || true
           xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -i "dilbaz" >> "$CM_BUILD_DIR/cokme/ozet.txt" || true
           xcrun simctl io "$UDID" screenshot "$CM_BUILD_DIR/cokme/ekran.png" || true
+          for f in konsol.txt Info.plist.txt; do echo "=== $f"; head -c 4000 "$CM_BUILD_DIR/cokme/$f"; done
+          echo "=== gunluk (son 60)"; tail -n 60 "$CM_BUILD_DIR/cokme/gunluk.txt" | cut -c1-300
+          echo "=== crash raporlari"; ls "$CM_BUILD_DIR/cokme/" | grep -iE "ips|crash" || echo yok
+          for f in "$CM_BUILD_DIR"/cokme/*.ips; do [ -f "$f" ] && head -c 3500 "$f"; done
+          echo "=== paket"; head -40 "$CM_BUILD_DIR/cokme/paket-icerigi.txt"
     artifacts:
       - xcodebuild.log
       - cokme/*
