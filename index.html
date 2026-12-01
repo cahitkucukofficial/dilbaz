@@ -431,7 +431,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.24.1';
+const VER='1.25.0';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -518,6 +518,24 @@ let SV=null;
 function storyCard(){
  const n=Object.keys(S.stories||{}).length;
  return `<button class="opt" data-act="stories" style="margin-top:10px"><span style="font-size:26px">📖</span><span style="flex:1">Hikâyeler<br><small style="color:var(--mute);font-size:12px">${n}/${STORIES.length} okundu · kısa diyaloglar</small></span></button>`;
+}
+function aboutPanel(){
+ const it=(e,t,d)=>`<div style="display:flex;gap:12px;padding:12px 0;border-bottom:2px solid var(--line)"><span style="font-size:24px;line-height:1.2">${e}</span><div style="flex:1"><b style="font-size:15px">${t}</b><div style="color:var(--mute);font-size:14px;line-height:1.5;margin-top:2px;font-weight:700">${d}</div></div></div>`;
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="close" aria-label="Kapat">✕</button><b style="flex:1;font-size:20px;font-weight:900">Hakkında</b></div><div class="lb" style="gap:14px;padding-bottom:24px">
+ <div style="text-align:center;color:var(--brand)">${bird(84,'happy',1)}<div style="font-size:24px;font-weight:900;color:var(--ink);margin-top:4px">Dilbaz Berra</div><div style="color:var(--mute);font-size:14px;margin-top:4px;line-height:1.5">İngilizceyi sevdirmek için yapılmış küçük bir uygulama.</div><div style="font-size:12px;color:var(--mute);margin-top:6px">Sürüm ${VER}</div></div>
+ <div class="card"><b style="font-size:17px">Bu uygulama ne?</b><div style="color:var(--mute);font-size:14px;line-height:1.55;margin-top:6px;font-weight:700">Kelime ve cümle pratiğiyle İngilizceye ısınmanı sağlayan, eğlenceli bir çalışma arkadaşı. Resmî bir eğitim ürünü ya da öğretmen yerine geçen bir yöntem olma iddiamız yok. Amacımız, İngilizceyi biraz daha sevdirmek.</div></div>
+ <div class="card"><b style="font-size:17px">Bilmen gerekenler</b>
+ ${it('📝','Hata olabilir','Dersler özenle hazırlandı ama eksik ya da hatalı olabilir. Emin olmadığın bir şeyi başka bir kaynaktan da kontrol et. Hata görürsen bize yaz.')}
+ ${it('🏫','Resmî değil','3–6. sınıf konularından esinlenildi. MEB ya da herhangi bir okulla bağlantısı yoktur; ders veya sınav başarısı vaat etmez.')}
+ ${it('🔊','Ses ve telaffuz','Dinleme sesleri cihazının sesini kullanır, aksan değişebilir. Konuşma tanıma bazen yanlış duyabilir; bu senin hatan olmayabilir.')}
+ ${it('🎤','Mikrofon','Yalnızca konuşma sorularında, sen izin verirsen kullanılır. İzni istediğin zaman telefon ayarlarından kapatabilirsin.')}
+ ${it('📱','Verilerin telefonunda','Hesap açmaya gerek yok. İlerleme, ad ve fotoğraf cihazında saklanır. Uygulamayı silersen gider; Profil’deki yedekleme ile koruyabilirsin.')}
+ ${it('🏆','Puanlar eğlence için','XP, elmas ve seri yalnızca uygulama içi motivasyondur, gerçek bir değeri yoktur. Sıralamadaki diğer isimler örnektir, gerçek kişiler değildir.')}
+ ${it('🔔','Hatırlatmalar isteğe bağlı','Bildirimleri Profil’den açıp kapatabilirsin.')}
+ <div style="display:flex;gap:12px;padding:12px 0 2px"><span style="font-size:24px;line-height:1.2">⏳</span><div style="flex:1"><b style="font-size:15px">Mola ver</b><div style="color:var(--mute);font-size:14px;line-height:1.5;margin-top:2px;font-weight:700">Kısa ve düzenli çalışmak, uzun süre ekrana bakmaktan daha verimli.</div></div></div></div>
+ <div class="card"><b style="font-size:17px">İletişim</b><div style="color:var(--mute);font-size:14px;line-height:1.7;margin-top:6px;font-weight:700">Soru, öneri ve hata bildirimi için:<br><a href="mailto:destek@hudhudapps.com" style="color:var(--brand)">destek@hudhudapps.com</a><br>Gizlilik politikası ve veri silme bilgileri: <a href="https://www.hudhudapps.com" target="_blank" rel="noopener" style="color:var(--brand)">www.hudhudapps.com</a></div></div>
+ <div style="text-align:center;color:var(--mute);font-size:12px;line-height:1.6"><div style="font-weight:900;color:var(--ink);font-size:14px">Hudhud Apps</div>Telif hakkı CK © 2026 Tüm hakları saklıdır.<br>Hudhud Apps. Ahmet Rauf Küçük</div></div>`;
+ $('#lesson').classList.add('on');
 }
 function storyList(){
  $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="sclose" aria-label="Kapat">✕</button><b style="flex:1">Hikâyeler</b></div><div class="lb">${STORIES.map(x=>`<button class="opt" data-act="sopen" data-story="${x.id}"><span style="font-size:26px">${x.e}</span><span style="flex:1">${x.t}</span>${(S.stories||{})[x.id]?'<span>✅</span>':''}</button>`).join('')}</div>`;
@@ -689,7 +707,7 @@ function renderView(){
   <h2 style="margin-top:18px;font-size:18px">Tema</h2><div class="card"><div style="display:flex;gap:8px">${[['auto','Otomatik','🌗'],['light','Açık','☀️'],['dark','Koyu','🌙']].map(([k,l,e])=>`<button class="btn ${(S.mode||'auto')===k?'':'ghost'}" style="padding:10px 4px;font-size:13px;letter-spacing:0" data-mode="${k}">${e} ${l}</button>`).join('')}</div>
   <div style="font-size:13px;color:var(--mute);margin:14px 0 8px">Uygulama rengi</div><div style="display:flex;gap:12px;justify-content:space-between">${ACC.map((a,k)=>`<button data-accent="${k}" aria-label="${a[0]}" aria-pressed="${S.accent===k}" style="width:44px;height:44px;border-radius:50%;background:${a[1]};border:4px solid ${S.accent===k?'var(--ink)':'var(--card)'};box-shadow:0 3px 0 ${a[2]}"></button>`).join('')}</div>
   <div style="margin-top:14px;padding:12px;border-radius:14px;background:var(--bg);border:2px solid var(--line);display:flex;align-items:center;gap:10px;color:var(--brand)">${bird(34,'happy',1)}<div style="flex:1;color:var(--ink);font-size:14px">Önizleme: ${ACC[S.accent||0][0]} · ${{auto:'Otomatik',light:'Açık',dark:'Koyu'}[S.mode||'auto']}</div><span class="lvl">A1</span></div></div>
-  <button class="btn ghost" style="margin-top:16px" data-act="free">${S.free?'Dersleri tekrar kilitle':'Tüm dersleri aç'}</button>${NATIVE?'':'<button class="btn ghost" style="margin-top:10px" data-act="update">Güncellemeyi kontrol et</button>'}<button class="btn ghost" style="margin-top:10px" data-act="level">Seviyeyi değiştir</button><button class="btn ghost" style="margin-top:10px" data-act="reset">İlerlemeyi sıfırla</button><div style="margin-top:26px;padding-top:16px;border-top:2px solid var(--line);position:relative;text-align:center;color:var(--mute);font-size:12px;line-height:1.5"><span style="position:absolute;right:0;top:12px;font-size:11px">v${VER}</span><div style="display:inline-block;color:var(--brand)">${bird(44,'happy',4)}</div><div style="font-weight:900;color:var(--ink);font-size:14px;margin-top:2px">Hudhud Apps</div><div>Telif hakkı CK © 2026 Tüm hakları saklıdır.</div><div>Hudhud Apps. Ahmet Rauf Küçük</div></div></div>`;
+  <button class="btn ghost" style="margin-top:16px" data-act="free">${S.free?'Dersleri tekrar kilitle':'Tüm dersleri aç'}</button>${NATIVE?'':'<button class="btn ghost" style="margin-top:10px" data-act="update">Güncellemeyi kontrol et</button>'}<button class="btn ghost" style="margin-top:10px" data-act="level">Seviyeyi değiştir</button><button class="btn ghost" style="margin-top:10px" data-act="reset">İlerlemeyi sıfırla</button><button class="btn ghost" style="margin-top:10px" data-act="about">Hakkında ve uyarılar</button><div style="margin-top:26px;padding-top:16px;border-top:2px solid var(--line);position:relative;text-align:center;color:var(--mute);font-size:12px;line-height:1.5"><span style="position:absolute;right:0;top:12px;font-size:11px">v${VER}</span><div style="display:inline-block;color:var(--brand)">${bird(44,'happy',4)}</div><div style="font-weight:900;color:var(--ink);font-size:14px;margin-top:2px">Hudhud Apps</div><div>Telif hakkı CK © 2026 Tüm hakları saklıdır.</div><div>Hudhud Apps. Ahmet Rauf Küçük</div></div></div>`;
  }
 }
 function render(){dayCheck();renderTop();renderTabs();renderView()}
@@ -1007,6 +1025,7 @@ document.addEventListener('click',e=>{
  if(d.act==='ptquit'){PT=null;hideLesson();render();return}
  if(d.act==='ptopt'){if(PT){PT.sel=+d.k;ptShow()}return}
  if(d.act==='ptnext'){if(PT&&PT.sel!==null)ptNext();return}
+ if(d.act==='about'){aboutPanel();return}
  if(d.act==='stories'){storyList();return}
  if(d.act==='sclose'){hideLesson();render();return}
  if(d.act==='sopen'){storyRead(d.story);return}
