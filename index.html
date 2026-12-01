@@ -431,7 +431,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.25.0';
+const VER='1.25.1';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -528,7 +528,7 @@ function aboutPanel(){
  ${it('📝','Hata olabilir','Dersler özenle hazırlandı ama eksik ya da hatalı olabilir. Emin olmadığın bir şeyi başka bir kaynaktan da kontrol et. Hata görürsen bize yaz.')}
  ${it('🏫','Resmî değil','3–6. sınıf konularından esinlenildi. MEB ya da herhangi bir okulla bağlantısı yoktur; ders veya sınav başarısı vaat etmez.')}
  ${it('🔊','Ses ve telaffuz','Dinleme sesleri cihazının sesini kullanır, aksan değişebilir. Konuşma tanıma bazen yanlış duyabilir; bu senin hatan olmayabilir.')}
- ${it('🎤','Mikrofon','Yalnızca konuşma sorularında, sen izin verirsen kullanılır. İzni istediğin zaman telefon ayarlarından kapatabilirsin.')}
+ ${it('🎤','Mikrofon ve konuşma tanıma','Yalnızca konuşma sorularında, sen izin verirsen kullanılır. Sesin, telefonunun konuşma tanıma servisi (iPhone’da Apple) tarafından işlenebilir; biz kaydetmeyiz ya da sunucuya göndermeyiz. İzni istediğin zaman telefon ayarlarından kapatabilirsin.')}
  ${it('📱','Verilerin telefonunda','Hesap açmaya gerek yok. İlerleme, ad ve fotoğraf cihazında saklanır. Uygulamayı silersen gider; Profil’deki yedekleme ile koruyabilirsin.')}
  ${it('🏆','Puanlar eğlence için','XP, elmas ve seri yalnızca uygulama içi motivasyondur, gerçek bir değeri yoktur. Sıralamadaki diğer isimler örnektir, gerçek kişiler değildir.')}
  ${it('🔔','Hatırlatmalar isteğe bağlı','Bildirimleri Profil’den açıp kapatabilirsin.')}
