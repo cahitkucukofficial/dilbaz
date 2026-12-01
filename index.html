@@ -394,7 +394,7 @@ const UNITS=[
    sents:[{tr:'Hız trenine binmek istiyorum',en:'I want to ride the roller coaster',x:['Ferris','eat']},{tr:'Bir bilet alıyorum',en:'I buy a ticket',x:['balloon','buys']},{tr:'Pamuk şeker çok tatlı',en:'The cotton candy is very sweet',x:['sour','are']}]}]},
  {t:'Bölüm 12 · 6. sınıf 2. dönem',n:'Meslekler, bayramlar, kitaplar, doğayı koruma, demokrasi',ls:[
   {id:'l79',title:'Meslekler',icon:'👩‍🚒',words:[['lawyer','avukat','⚖️'],['mechanic','tamirci','🔧'],['pharmacist','eczacı','💊'],['photographer','fotoğrafçı','📷'],['architect','mimar','📐'],['journalist','gazeteci','📰']],
-   sents:[{tr:'Babam itfaiyeci',en:'My father is a firefighter',x:['nurse','are']},{tr:'Hemşire hastaneye çalışıyor',en:'The nurse works in a hospital',x:['dentist','work']},{tr:'Mimar bir ev çiziyor',en:'The architect draws a house',x:['police','draw']}]},
+   sents:[{tr:'Babam itfaiyeci',en:'My father is a firefighter',x:['nurse','are']},{tr:'Hemşire hastanede çalışıyor',en:'The nurse works in a hospital',x:['dentist','work']},{tr:'Mimar bir ev çiziyor',en:'The architect draws a house',x:['police','draw']}]},
   {id:'l80',title:'İş yerleri',icon:'🏢',words:[['factory','fabrika','🏭'],['fire station','itfaiye istasyonu','🚒'],['office','ofis','💼'],['studio','stüdyo','🎙️'],['courthouse','adliye','🏛️'],['police station','karakol','🚓']],
    sents:[{tr:'Doktor hastanede çalışıyor',en:'The doctor works in a hospital',x:['office','work']},{tr:'Gazeteci ofiste çalışıyor',en:'The journalist works in an office',x:['school','work']},{tr:'İtfaiye istasyonu büyük',en:'The fire station is big',x:['studio','are']}]},
   {id:'l81',title:'Bayramlar',icon:'🎆',words:[['concert','konser','🎤'],['fireworks','havai fişek','🎆'],['gift','hediye','🎁'],['parade','geçit töreni','🚩'],['costume','kostüm','🎭'],['candy','şeker','🍬']],
@@ -431,7 +431,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.25.1';
+const VER='1.25.2';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
