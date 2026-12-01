@@ -34,7 +34,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font-family:var(--f);font-weight:700;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-#app{width:100%;max-width:430px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--bg);overflow:hidden}
+#app{position:fixed;top:0;bottom:0;left:0;right:0;width:100%;max-width:430px;height:auto;margin:auto;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
 .top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px;border-bottom:2px solid var(--line);background:var(--card)}
 .brand{display:flex;align-items:center;gap:6px;font-weight:900;font-size:20px;color:var(--brand)}
 .stats{display:flex;gap:14px;font-weight:900;font-size:16px}
@@ -64,7 +64,7 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 .row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:2px solid var(--line)}
 .row:last-child{border:0}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:900}
-.row.me{background:var(--good-bg);border-radius:12px;border-bottom:0;padding-inline:10px}
+.row.me{background:var(--good-bg);border-radius:12px;border-bottom:0;padding-inline:10px;margin-inline:-10px}
 .row .n{flex:1}.row .x{color:var(--mute)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .tile{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
@@ -177,8 +177,8 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 @keyframes tb4{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px)}60%{transform:translateY(0) scale(1.08,.92)}}
 
 @media (min-width:480px){
- body{background:radial-gradient(circle at 20% 10%,color-mix(in srgb,var(--brand) 22%,var(--bg)),transparent 55%),radial-gradient(circle at 85% 90%,color-mix(in srgb,var(--gold) 20%,var(--bg)),transparent 50%),var(--bg);display:flex;align-items:center;justify-content:center}
- #app{height:min(100%,900px);border-radius:28px;border:3px solid color-mix(in srgb,var(--brand) 35%,var(--line));box-shadow:0 0 0 8px color-mix(in srgb,var(--brand) 10%,transparent),0 24px 60px -18px rgba(20,30,70,.45)}
+ body{background:radial-gradient(circle at 20% 10%,color-mix(in srgb,var(--brand) 22%,var(--bg)),transparent 55%),radial-gradient(circle at 85% 90%,color-mix(in srgb,var(--gold) 20%,var(--bg)),transparent 50%),var(--bg);}
+ #app{border-radius:28px;border:3px solid color-mix(in srgb,var(--brand) 35%,var(--line));box-shadow:0 0 0 8px color-mix(in srgb,var(--brand) 10%,transparent),0 24px 60px -18px rgba(20,30,70,.45)}
 }
 
 .top{padding-top:calc(12px + env(safe-area-inset-top,0px));min-height:calc(56px + env(safe-area-inset-top,0px))}
@@ -188,7 +188,7 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 main{min-height:0;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch}
 @media (max-width:360px){.stats{gap:8px;font-size:14px}.brand{font-size:18px}.tab{font-size:11px}.tab svg{width:24px;height:24px}.q{font-size:20px}.opt{font-size:16px;padding:12px 14px}}
 @media (max-height:640px){.big{font-size:56px}.center{gap:8px;padding:14px}}
-@media (min-width:480px){#app{height:min(100dvh - 32px,900px)}}
+@media (min-width:480px){#app{top:16px;bottom:16px;max-height:900px}}
 </style>
 </head>
 <body>
@@ -393,7 +393,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.22.1';
+const VER='1.22.2';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
