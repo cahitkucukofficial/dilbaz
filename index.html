@@ -140,6 +140,19 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 .dc.cur{border-color:var(--brand);grid-column:span 2;flex-direction:row;align-items:center;flex-wrap:wrap}
 .dc.cur .dt{flex:1}.dgo{background:var(--brand);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:900;box-shadow:0 3px 0 var(--brand-d)}
 .dc.lock{opacity:.6;filter:grayscale(1)}
+
+.bh .bb{transform-origin:16px 30px}
+.bh1 .bpu{animation:bh1p 4s ease-in-out infinite}.bh1 .bb{animation:bh1t 4s ease-in-out infinite}
+@keyframes bh1p{0%,15%{transform:translateX(0)}25%,40%{transform:translateX(-1.1px)}55%,70%{transform:translateX(1px)}85%,100%{transform:translateX(0)}}
+@keyframes bh1t{0%,15%{transform:rotate(0)}25%,40%{transform:rotate(-7deg)}55%,70%{transform:rotate(7deg)}85%,100%{transform:rotate(0)}}
+.bh2 .bb{animation:bh2 2.4s ease-in-out infinite}@keyframes bh2{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.bh3 .bb{animation:bh3 1.3s cubic-bezier(.3,0,.4,1) infinite}.bh3 .bcr{transform-origin:14px 9px;animation:bh3w 1.3s ease-in-out infinite}
+@keyframes bh3{0%,100%{transform:translateY(0) scale(1.06,.92)}35%{transform:translateY(-6px) scale(.96,1.06)}60%{transform:translateY(0) scale(1.06,.92)}80%{transform:translateY(0) scale(1)}}
+@keyframes bh3w{0%,100%{transform:rotate(0)}40%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+.bh4 .bbk{transform-origin:20px 21px;animation:bh4k .7s ease-in-out infinite}.bh4 .bey{transform-origin:12.5px 17px;animation:bh4b 3.2s infinite}.bh4 .bb{animation:bh4n 2.8s ease-in-out infinite}
+@keyframes bh4k{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+@keyframes bh4b{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes bh4n{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
 </style>
 </head>
 <body>
@@ -150,7 +163,7 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
   <section id="lesson" aria-live="polite"></section>
 </div>
 <script>
-function bird(z=30,m='ok'){return `<svg width="${z}" height="${z}" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 9l2-6 3 5 3-5 2 6z" fill="#F5A524"/><circle cx="16" cy="19" r="11" fill="currentColor"/><circle cx="12.5" cy="17" r="3" fill="#fff"/><circle cx="12.5" cy="17" r="1.4" fill="#18212F"/>${m==='sad'?'<path d="M9 13l6 1.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M12.5 21v3" stroke="#9CC8FF" stroke-width="1.6" stroke-linecap="round"/>':m==='happy'?'<path d="M9 13.5q3.5-2.5 7 0" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/>':''}<path d="${m==='sad'?'M20 20l8 2-8 2z':'M20 18l8 3-8 3z'}" fill="#F5A524"/></svg>`}
+function bird(z=30,m='ok',a=0){return `<svg class="bh${a?' bh'+a:''}" width="${z}" height="${z}" viewBox="0 0 32 32" aria-hidden="true" style="overflow:visible"><g class="bb"><path class="bcr" d="M10 9l2-6 3 5 3-5 2 6z" fill="#F5A524"/><circle cx="16" cy="19" r="11" fill="currentColor"/><g class="bey"><circle cx="12.5" cy="17" r="3" fill="#fff"/><circle class="bpu" cx="12.5" cy="17" r="1.4" fill="#18212F"/></g>${m==='sad'?'<path d="M9 13l6 1.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M12.5 21v3" stroke="#9CC8FF" stroke-width="1.6" stroke-linecap="round"/>':m==='happy'?'<path d="M9 13.5q3.5-2.5 7 0" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/>':''}<path class="bbk" d="${m==='sad'?'M20 20l8 2-8 2z':'M20 18l8 3-8 3z'}" fill="#F5A524"/></g></svg>`}
 const ACC=[['Mavi','#2F6BFF','#1E4FD1'],['Mor','#7C4DFF','#5A32CC'],['Turuncu','#F2711C','#C45610'],['Pembe','#E0457B','#B02F5C'],['Turkuaz','#0E9AA7','#0A7782']];
 function applyAccent(){const a=ACC[S.accent]||ACC[0],r=document.documentElement.style;r.setProperty('--brand',a[1]);r.setProperty('--brand-d',a[2])}
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -340,10 +353,10 @@ function badges(){const d=id=>S.done.includes(id);return [
  {id:'b10',name:'Usta',icon:'🏅',ok:Object.values(S.crowns||{}).some(c=>c>=3)}]}
 function showLevel(){
  $('#lesson').classList.add('on');
- $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy')}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
+ $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.21.0';
+const VER='1.21.1';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -558,7 +571,7 @@ function renderTabs(){
 function renderView(){
  const v=$('#view');
  if(S.tab==='learn'){
-  let idx=0,h=`<div class="pad" style="padding-bottom:0"><div class="card mas" style="color:var(--brand)">${bird(52,'happy')}<div style="color:var(--ink);font-size:16px;flex:1">${S.today?'Bugünkü dersi bitirdin, serin devam ediyor!':'Merhaba'+(S.name?' '+esc(S.name):'')+'! Serini korumak için bugün bir ders yap.'}<div class="bar" style="height:10px;margin-top:8px"><i style="width:${Math.min(100,S.todayXp/S.goal*100)}%"></i></div><small style="color:var(--mute);font-size:12px">Günlük hedef ${S.todayXp}/${S.goal} XP</small><div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px">❄️ ${S.freezes||0} seri dondurucu<button class="fchip" data-act="buyfreeze">Al · 50 XP</button></div></div></div>
+  let idx=0,h=`<div class="pad" style="padding-bottom:0"><div class="card mas" style="color:var(--brand)">${bird(52,'happy',4)}<div style="color:var(--ink);font-size:16px;flex:1">${S.today?'Bugünkü dersi bitirdin, serin devam ediyor!':'Merhaba'+(S.name?' '+esc(S.name):'')+'! Serini korumak için bugün bir ders yap.'}<div class="bar" style="height:10px;margin-top:8px"><i style="width:${Math.min(100,S.todayXp/S.goal*100)}%"></i></div><small style="color:var(--mute);font-size:12px">Günlük hedef ${S.todayXp}/${S.goal} XP</small><div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px">❄️ ${S.freezes||0} seri dondurucu<button class="fchip" data-act="buyfreeze">Al · 50 XP</button></div></div></div>
   <div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b>Günlük kelime hedefi</b><span style="color:var(--mute)">${S.wToday}/${S.wGoal}</span></div><div class="bar" style="height:10px;margin:8px 0 12px"><i style="width:${Math.min(100,S.wToday/S.wGoal*100)}%"></i></div><div class="grid2" style="margin-top:0"><button class="btn" style="padding:10px;font-size:14px" data-act="cards">Kelime kartları</button><button class="btn ghost" style="padding:10px;font-size:14px" data-act="sents">Cümle pratiği</button></div><small style="color:var(--mute);font-size:12px;display:block;margin-top:8px">${S.learned.length} kelime öğrendin</small></div>
   <button class="card" data-lesson="practice" style="width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left"><span style="font-size:30px">🔁</span><span><b>Kelime tekrarı</b><br><small style="color:var(--mute);font-size:13px">${dueWords().length?dueWords().length+' kelime tekrar zamanı':S.weak.length?S.weak.length+' zayıf kelime':'Öğrendiklerini pekiştir'}</small></span></button>${questCard()}${storyCard()}</div>`;
   UNITS.forEach(u=>{
@@ -583,7 +596,7 @@ function renderView(){
   v.innerHTML=`<div class="pad"><h2>Haftalık sıralama</h2><div class="card">${all.map((p,i)=>
    `<div class="row ${p[2]?'me':''}"><b style="width:22px">${i+1}</b><span class="av" style="overflow:hidden">${p[2]&&S.photo?`<img src="${S.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(p[0][0])}</span><span class="n">${esc(p[0])}</span><span class="x">${p[1]} XP</span></div>`).join('')}</div></div>`;
  }else{
-  v.innerHTML=`<div class="pad"><h2>Profil</h2><div class="card" style="display:flex;gap:14px;align-items:center;color:var(--brand)"><button data-act="pickphoto" aria-label="Fotoğraf seç" style="width:76px;height:76px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--line);flex:none">${S.photo?`<img src="${S.photo}" alt="Profil fotoğrafı" style="width:100%;height:100%;object-fit:cover">`:bird(56)}</button>
+  v.innerHTML=`<div class="pad"><h2>Profil</h2><div class="card" style="display:flex;gap:14px;align-items:center;color:var(--brand)"><button data-act="pickphoto" aria-label="Fotoğraf seç" style="width:76px;height:76px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--line);flex:none">${S.photo?`<img src="${S.photo}" alt="Profil fotoğrafı" style="width:100%;height:100%;object-fit:cover">`:bird(56,'ok',2)}</button>
   <div style="flex:1;color:var(--ink)"><input id="pn" class="ti" maxlength="20" value="${esc(S.name)}" placeholder="Adını yaz" aria-label="Adın" style="padding:10px;font-size:18px"><div style="display:flex;gap:14px;margin-top:6px;font-size:13px"><button data-act="pickphoto" style="color:var(--brand)">${S.photo?'Fotoğrafı değiştir':'Fotoğraf ekle'}</button>${S.photo?'<button data-act="rmphoto" style="color:var(--mute)">Kaldır</button>':''}</div></div></div><input type="file" id="pf" accept="image/*" hidden>
   <div class="card"><div style="font-size:13px;color:var(--mute);margin-bottom:4px">Şehir</div><input id="pc" class="ti" maxlength="30" value="${esc(S.city||'')}" placeholder="Örn. İstanbul" aria-label="Şehir" style="padding:10px;font-size:16px"><div style="font-size:13px;color:var(--mute);margin:12px 0 4px">Hakkımda</div><textarea id="pb" class="ti" maxlength="140" rows="3" placeholder="Neden İngilizce öğreniyorsun? (en fazla 140 karakter)" aria-label="Hakkımda" style="padding:10px;font-size:16px;resize:none;width:100%;box-sizing:border-box">${esc(S.bio||'')}</textarea></div>
   <button class="btn" id="psave" data-act="saveprof" style="margin-top:10px">Kaydet</button>
@@ -694,7 +707,7 @@ function paintFoot(){
   f.className='lf '+(good?'good':'bad');
   const ans=(q.t==='mc'||q.t==='type'||q.t==='say')?q.ans:q.t==='build'?q.en:'';
   const msg=good?['Harika!','Mükemmel!','Tam isabet!','Süpersin!'][L.i%4]:['Olmadı','Üzülme, düzelir','Bir dahaki sefere!'][L.i%3];
-  f.innerHTML=`<div class="mf" style="color:var(--brand)">${bird(46,good?'happy':'sad')}<div class="fb" style="margin:0">${msg}${!good&&ans?`<small>Doğru cevap: ${ans}</small>`:''}</div></div>
+  f.innerHTML=`<div class="mf" style="color:var(--brand)">${bird(46,good?'happy':'sad',good?3:0)}<div class="fb" style="margin:0">${msg}${!good&&ans?`<small>Doğru cevap: ${ans}</small>`:''}</div></div>
    <button class="btn ${good?'good':'bad'}" data-act="next">Devam</button>`;
  }
 }
@@ -765,7 +778,7 @@ function finish(){
  const nb=badges().filter(b=>b.ok&&!bb.includes(b.id));
  save();
  const acc=Math.round(L.first/L.total*100);
- $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy')}</div><h1>Ders tamamlandı!</h1><p>${L.l.title} dersini bitirdin${bump?` · seri ${S.streak} gün`:''}${hit?' · günlük hedef tamam!':''}</p>${crown===1?`<div class="card" style="font-size:18px">👑 Yeni taç! (${S.crowns[L.l.id]}/3)</div>`:crown===-1?'<p>Taç için en az %70 doğru gerekir, tekrar dene.</p>':''}
+ $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',3)}</div><h1>Ders tamamlandı!</h1><p>${L.l.title} dersini bitirdin${bump?` · seri ${S.streak} gün`:''}${hit?' · günlük hedef tamam!':''}</p>${crown===1?`<div class="card" style="font-size:18px">👑 Yeni taç! (${S.crowns[L.l.id]}/3)</div>`:crown===-1?'<p>Taç için en az %70 doğru gerekir, tekrar dene.</p>':''}
   <div class="res"><div class="tile"><small>Kazanılan XP</small><b style="color:var(--brand)">+${earn}</b></div><div class="tile"><small>İsabet</small><b style="color:var(--good)">%${acc}</b></div></div>${nb.length?`<div class="card" style="width:100%">Yeni rozet: ${nb.map(b=>b.icon+' '+b.name).join(', ')}</div>`:''}</div>
   <div class="lf"><button class="btn good" data-act="close">Devam</button></div>`;
 }
@@ -855,7 +868,7 @@ function finishCards(){
  const earn=W.got*2,hit=S.wToday>=S.wGoal;logAdd({xp:earn,w:W.got});
  S.xp+=earn;S.todayXp+=earn;let bump=false;if(!S.today&&W.got){S.today=true;S.streak++;bump=true}
  if(W.got)S.lastActive=day(0);save();
- $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy')}</div><h1>${hit?'Günlük kelime hedefi tamam!':'Güzel iş!'}</h1><p>${bump?`Seri ${S.streak} gün. `:''}Şimdi cümle pratiğiyle pekiştir.</p>
+ $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',2)}</div><h1>${hit?'Günlük kelime hedefi tamam!':'Güzel iş!'}</h1><p>${bump?`Seri ${S.streak} gün. `:''}Şimdi cümle pratiğiyle pekiştir.</p>
  <div class="res"><div class="tile"><small>Bugün</small><b style="color:var(--brand)">${S.wToday}/${S.wGoal}</b></div><div class="tile"><small>Toplam kelime</small><b style="color:var(--good)">${S.learned.length}</b></div><div class="tile"><small>XP</small><b>+${earn}</b></div></div></div>
  <div class="lf"><button class="btn good" data-act="close">Devam</button></div>`;
 }
@@ -938,7 +951,7 @@ document.addEventListener('click',e=>{
   const ok=q.pairs.some(p=>p[0]===en&&p[1]===tr);
   if(ok){L.matched.push(en,tr);L.mt=null;paintMatch();
    if(L.matched.length===8){L.state=L.fail?'good':'good';L.ok++;L.first+=L.fail?0:1;const bar=document.querySelector('.bar i');bar.style.width=L.ok/L.total*100+'%';
-    const f=$('#lf');f.className='lf good';f.innerHTML='<div class="mf" style="color:var(--brand)">'+bird(46,'happy')+'<div class="fb" style="margin:0">Harika!</div></div><button class="btn good" data-act="next">Devam</button>'}
+    const f=$('#lf');f.className='lf good';f.innerHTML='<div class="mf" style="color:var(--brand)">'+bird(46,'happy',3)+'<div class="fb" style="margin:0">Harika!</div></div><button class="btn good" data-act="next">Devam</button>'}
   }else{
    L.fail=true;L.mt=null;if(!S.weak.includes(en))S.weak.push(en);S.hearts=Math.max(0,S.hearts-1);save();paintMatch();
    t.classList.add('shake');document.querySelector('.lh .heart').innerHTML=HEART+S.hearts;
