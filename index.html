@@ -175,6 +175,11 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 @keyframes tb2{0%,100%{transform:scaleX(1)}40%{transform:scaleX(.55)}70%{transform:scaleX(1.08)}}
 @keyframes tb3{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) translateY(-2px)}55%{transform:rotate(10deg)}}
 @keyframes tb4{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px)}60%{transform:translateY(0) scale(1.08,.92)}}
+
+@media (min-width:480px){
+ body{background:radial-gradient(circle at 20% 10%,color-mix(in srgb,var(--brand) 22%,var(--bg)),transparent 55%),radial-gradient(circle at 85% 90%,color-mix(in srgb,var(--gold) 20%,var(--bg)),transparent 50%),var(--bg);display:flex;align-items:center;justify-content:center}
+ #app{height:min(100%,900px);border-radius:28px;border:3px solid color-mix(in srgb,var(--brand) 35%,var(--line));box-shadow:0 0 0 8px color-mix(in srgb,var(--brand) 10%,transparent),0 24px 60px -18px rgba(20,30,70,.45)}
+}
 </style>
 </head>
 <body>
@@ -379,7 +384,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.21.4';
+const VER='1.21.5';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
