@@ -189,6 +189,16 @@ main{min-height:0;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch}
 @media (max-width:360px){.stats{gap:6px;font-size:13px}.top{padding-inline:10px}.brand{font-size:18px}.tab{font-size:11px}.tab svg{width:24px;height:24px}.q{font-size:20px}.opt{font-size:16px;padding:12px 14px}}
 @media (max-height:640px){.big{font-size:56px}.center{gap:8px;padding:14px}}
 @media (min-width:480px){#app{top:16px;bottom:16px;max-height:900px}}
+
+#lesson{touch-action:pan-y;will-change:transform}
+#lesson.on{animation:lin .3s cubic-bezier(.2,.85,.25,1)}
+#lesson.out{animation:lout .23s cubic-bezier(.4,0,.8,.4) forwards}
+@keyframes lin{from{transform:translateX(100%)}to{transform:none}}
+@keyframes lout{from{transform:none}to{transform:translateX(100%)}}
+.swsh{position:absolute;inset:0;z-index:20;background:rgba(10,16,30,.45);display:flex;align-items:flex-end;animation:swf .2s}
+.swsh>div{width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:swu .25s cubic-bezier(.2,.85,.25,1)}
+@keyframes swf{from{opacity:0}}@keyframes swu{from{transform:translateY(100%)}}
+.swedge{position:absolute;left:0;top:0;bottom:0;width:24px;z-index:6}
 </style>
 </head>
 <body>
@@ -421,7 +431,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.23.0';
+const VER='1.24.0';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -724,7 +734,8 @@ function openLesson(id){
  const c=pr?0:(S.crowns[id]||0),lv=pr?2:Math.min(3,c+1),qq=makeQs(l,lv);L={l,lv:pr?0:lv,qs:qq,i:0,total:qq.length,ok:0,first:0,sel:null,state:'ask',built:[],bank:[],mt:null,matched:[],wrongTried:false};
  $('#lesson').classList.add('on');showQ();
 }
-function closeLesson(){L=null;W=null;$('#lesson').classList.remove('on');render()}
+let HT=0;function hideLesson(){const l=$('#lesson'),t=++HT;l.classList.add('out');setTimeout(()=>{if(t===HT){l.classList.remove('on','out');l.style.cssText=''}},230)}
+function closeLesson(){L=null;W=null;hideLesson();render()}
 function head(){
  return `<div class="lh"><button class="x-btn" data-act="quit" aria-label="Dersten çık">✕</button><div class="bar"><i style="width:${L.ok/L.total*100}%"></i></div>${L.lv?`<span class="lvl">Seviye ${L.lv}</span>`:''}<span class="stat heart">${HEART}${S.hearts}</span></div>`;
 }
@@ -993,11 +1004,11 @@ document.addEventListener('click',e=>{
  if(d.act==='bkcp'){const t=bkText();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Panoya kopyalandı'),()=>toast('Kopyalanamadı'));else toast('Kopyalanamadı');return}
  if(d.act==='bkup'){const f=document.getElementById('bf');if(f)f.click();return}
  if(d.act==='ptest'){ptStart();return}
- if(d.act==='ptquit'){PT=null;$('#lesson').classList.remove('on');render();return}
+ if(d.act==='ptquit'){PT=null;hideLesson();render();return}
  if(d.act==='ptopt'){if(PT){PT.sel=+d.k;ptShow()}return}
  if(d.act==='ptnext'){if(PT&&PT.sel!==null)ptNext();return}
  if(d.act==='stories'){storyList();return}
- if(d.act==='sclose'){$('#lesson').classList.remove('on');render();return}
+ if(d.act==='sclose'){hideLesson();render();return}
  if(d.act==='sopen'){storyRead(d.story);return}
  if(d.act==='stog'){const e=document.getElementById('tr'+d.k);if(e)e.style.display=e.style.display==='none'?'block':'none';return}
  if(d.act==='sq'){storyQuiz(d.story);return}
@@ -1035,6 +1046,44 @@ document.addEventListener('keydown',e=>{
  const b=document.querySelector('#lf .btn:not(:disabled)');if(b)b.click();
 });
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+
+(function(){
+ const l=document.getElementById('lesson');if(!l)return;
+ new MutationObserver(()=>{if(l.classList.contains('on')&&!l.classList.contains('out'))HT++}).observe(l,{attributes:true,attributeFilter:['class']});
+ const NEED=['quit','wquit','ptquit'];
+ function leave(){const xb=l.querySelector('.x-btn');if(!xb)return;xb.click();if(!l.classList.contains('out')){l.style.cssText=''}}
+ function ask(){
+  const xb=l.querySelector('.x-btn');if(!xb)return;
+  if(!NEED.includes(xb.dataset.act)){leave();return}
+  const sh=document.createElement('div');sh.className='swsh';
+  sh.innerHTML='<div><div style="font-size:20px;font-weight:900;margin-bottom:6px">Dersten çıkmak istiyor musun?</div><div style="color:var(--mute);font-size:14px;margin-bottom:16px">Bu dersteki ilerleme kaydedilmez.</div><button class="btn" data-sw="stay">Devam et</button><button class="btn ghost" style="margin-top:10px" data-sw="leave">Dersten çık</button></div>';
+  sh.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-sw]');if(!b&&e.target!==sh)return;const v=b?b.dataset.sw:'stay';sh.remove();if(v==='leave')leave()});
+  l.appendChild(sh);
+ }
+ let sx=0,sy=0,dx=0,t0=0,on=false,w=1;
+ l.addEventListener('pointerdown',e=>{
+  if(!l.classList.contains('on')||l.classList.contains('out')||l.querySelector('.swsh'))return;
+  const r=l.getBoundingClientRect();if(e.clientX-r.left>28)return;
+  on=true;sx=e.clientX;sy=e.clientY;dx=0;t0=Date.now();w=r.width;l.style.transition='none';try{l.setPointerCapture(e.pointerId)}catch(_){}
+ });
+ l.addEventListener('pointermove',e=>{
+  if(!on)return;dx=Math.max(0,e.clientX-sx);if(Math.abs(e.clientY-sy)>dx*1.5&&dx<12)return;
+  l.style.transform='translateX('+dx+'px)';
+ });
+ function end(){
+  if(!on)return;on=false;const v=dx/Math.max(1,Date.now()-t0);
+  l.style.transition='transform .2s cubic-bezier(.2,.85,.25,1)';
+  if(dx>w*.33||(v>.6&&dx>60)){
+   l.style.transform='translateX(100%)';
+   setTimeout(()=>{const xb=l.querySelector('.x-btn');const need=xb&&NEED.includes(xb.dataset.act);
+    if(need){l.style.transition='none';l.style.transform='';ask()}
+    else{leave();if(!l.classList.contains('out')){l.style.cssText=''}else{l.style.visibility='hidden'}}},200);
+  }else{
+   l.style.transform='';setTimeout(()=>{l.style.cssText=''},210);
+  }
+ }
+ l.addEventListener('pointerup',end);l.addEventListener('pointercancel',end);
+})();
 applyAccent();render();if(!S.level)showLevel();
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)remCheck()});setTimeout(remCheck,1500);if(NATIVE)setTimeout(remSync,1500);
 if(S.note){toast(S.note);S.note='';save()}
