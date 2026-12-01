@@ -1,0 +1,132 @@
+# Dilbaz — iOS paketleme. Depoda: index.html (uygulama), bu dosya ve proje.zip (Capacitor sarmalayici).
+# 1) ios-testflight: IMZALI derleme alir. Gerekenler:
+#    - Codemagic > Integrations > App Store Connect'te "Ahmet Rauf Apple" anahtari (kurulu)
+#    - Codemagic > Code signing identities: "dilbaz-appstore" adli profil (com.hudhudapps.dilbaz) + "kasa-dist" sertifikasi
+#    - APP_STORE_APP_ID: App Store Connect > Dilbaz > Uygulama Bilgileri > Apple Kimligi (sayi)
+# 2) ios-deneme: Apple hesabi gerektirmez, imzasiz simulator derlemesi (kontrol amacli).
+workflows:
+  ios-testflight:
+    name: Dilbaz iOS TestFlight (imzali)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: "Ahmet Rauf Apple"
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        provisioning_profiles:
+          - dilbaz-appstore
+        certificates:
+          - kasa-dist
+      vars:
+        APP_SURUM: "1.0.0"
+        APP_STORE_APP_ID: "0"   # Apple Kimligi (sayi) gelince buraya yazilir
+    scripts:
+      - name: Proje zip dosyasini ac ve uygulama dosyalarini yerlestir
+        script: |
+          unzip -oq proje.zip
+          mkdir -p dilbaz-mobil/src
+          cp index.html manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png favicon-32.png favicon.svg dilbaz-mobil/src/
+          ls dilbaz-mobil dilbaz-mobil/src
+      - name: Bagimliliklari kur
+        script: |
+          cd dilbaz-mobil
+          npm install
+      - name: Web paketini derle
+        script: |
+          cd dilbaz-mobil
+          npm run build
+      - name: iOS projesini olustur ve magaza ayarlarini uygula
+        script: |
+          cd dilbaz-mobil
+          npx cap add ios || echo "cap add uyari verdi, devam ediliyor"
+          test -d ios/App || { echo "ios/App olusmadi"; exit 1; }
+          sed -i '' "s/^platform :ios, .*/platform :ios, '16.4'/" ios/App/Podfile
+          sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 16.4;/g" ios/App/App.xcodeproj/project.pbxproj
+          bash scripts/ios-hazirla.sh
+          npx cap sync ios
+          sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 16.4;/g" ios/App/Pods/Pods.xcodeproj/project.pbxproj
+          find ios/App/Pods -name "*.xcconfig" -exec sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*/IPHONEOS_DEPLOYMENT_TARGET = 16.4/g" {} +
+      - name: Imza ayarlarini Xcode projesine uygula
+        script: |
+          cd dilbaz-mobil/ios/App
+          xcode-project use-profiles
+      - name: Build numarasini artir
+        script: |
+          cd dilbaz-mobil/ios/App
+          SON=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" 2>/dev/null || echo 0)
+          case "$SON" in ''|*[!0-9]*) SON=0;; esac
+          YENI=$((SON + 1))
+          DAKIKA=$(( ($(date +%s) - 1767225600) / 60 ))
+          if [ "$DAKIKA" -gt "$YENI" ]; then YENI=$DAKIKA; fi
+          export YENI
+          echo "Build numarasi: $YENI"
+          perl -pi -e 's/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $ENV{YENI};/g' App.xcodeproj/project.pbxproj
+          perl -0pi -e 's|(<key>CFBundleVersion</key>\s*<string>)[^<]*(</string>)|${1}$ENV{YENI}${2}|' App/Info.plist
+          perl -pi -e 's/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = $ENV{APP_SURUM};/g' App.xcodeproj/project.pbxproj
+          perl -0pi -e 's|(<key>CFBundleShortVersionString</key>\s*<string>)[^<]*(</string>)|${1}$ENV{APP_SURUM}${2}|' App/Info.plist
+          grep -q "CURRENT_PROJECT_VERSION = $YENI;" App.xcodeproj/project.pbxproj || { echo "HATA: build numarasi yazilamadi"; exit 1; }
+      - name: IPA olustur (App Store icin)
+        script: |
+          cd "$CM_BUILD_DIR"
+          xcode-project build-ipa \
+            --workspace "$CM_BUILD_DIR/dilbaz-mobil/ios/App/App.xcworkspace" \
+            --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      email:
+        recipients:
+          - cahit_kucuk@hotmail.com.tr
+        notify:
+          success: true
+          failure: true
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+
+  ios-deneme:
+    name: Dilbaz iOS deneme derlemesi (imzasiz)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Proje zip dosyasini ac ve uygulama dosyalarini yerlestir
+        script: |
+          unzip -oq proje.zip
+          mkdir -p dilbaz-mobil/src
+          cp index.html manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png favicon-32.png favicon.svg dilbaz-mobil/src/
+      - name: Bagimliliklari kur
+        script: |
+          cd dilbaz-mobil
+          npm install
+      - name: Web paketini derle
+        script: |
+          cd dilbaz-mobil
+          npm run build
+      - name: iOS projesini olustur
+        script: |
+          cd dilbaz-mobil
+          npx cap add ios || echo "cap add uyari verdi, devam ediliyor"
+          test -d ios/App || { echo "ios/App olusmadi"; exit 1; }
+          sed -i '' "s/^platform :ios, .*/platform :ios, '16.4'/" ios/App/Podfile
+          sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 16.4;/g" ios/App/App.xcodeproj/project.pbxproj
+          bash scripts/ios-hazirla.sh
+          npx cap sync ios
+          sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 16.4;/g" ios/App/Pods/Pods.xcodeproj/project.pbxproj
+          find ios/App/Pods -name "*.xcconfig" -exec sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*/IPHONEOS_DEPLOYMENT_TARGET = 16.4/g" {} +
+      - name: Simulator icin derle (imzasiz)
+        script: |
+          set -o pipefail
+          cd dilbaz-mobil/ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$CM_BUILD_DIR/xcodebuild.log"
+    artifacts:
+      - xcodebuild.log
