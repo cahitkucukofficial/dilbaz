@@ -438,7 +438,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.25.6';
+const VER='1.25.7';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -664,6 +664,7 @@ function renderTop(){
  $('#top').innerHTML=`<div class="brand">${bird(30,'ok',1)}Dilbaz Berra</div><div class="stats">
  <span class="stat fire">${FLAME}${S.streak}</span><span class="stat xp">${BOLT}${S.xp}</span><span class="stat heart">${HEART}${S.hearts}</span><span class="stat">💎${S.gems||0}</span></div>`;
 }
+const SCR={};
 function renderTabs(){
  const t=[['learn','Öğren'],['book','Defter'],['rank','Sıralama'],['me','Profil']];
  $('#tabs').innerHTML=t.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${S.tab===k}" data-tab="${k}">${ICON[k]}${l}</button>`).join('');
@@ -1016,7 +1017,7 @@ document.addEventListener('click',e=>{
  if(d.act==='gheart2'){if((S.gems||0)>=10){S.gems-=10;S.hearts=5;save();closeLesson()}return}
  if(d.act==='buyfreeze'){if((S.freezes||0)>=2)toast('En fazla 2 dondurucu taşıyabilirsin');else if(S.xp<50)toast('50 XP gerekli');else{S.xp-=50;S.freezes=(S.freezes||0)+1;save();toast('Seri dondurucu alındı ❄️');render()}return}
  if(d.goal){S.goal=+d.goal;save();render();return}
- if(d.tab){if(S.tab===d.tab){const v0=$('#view');v0.scrollTo({top:0,behavior:'smooth'});return}S.tab=d.tab;render();const vv=$('#view');vv.scrollTop=0;window.scrollTo(0,0);return}
+ if(d.tab){if(S.tab===d.tab){const v0=$('#view');v0.scrollTo({top:0,behavior:'smooth'});return}const vv=$('#view');SCR[S.tab]=vv.scrollTop;S.tab=d.tab;render();vv.scrollTop=SCR[d.tab]||0;return}
  if(d.mode!==undefined){S.mode=d.mode;save();applyAccent();render();return}
  if(d.accent!==undefined){S.accent=+d.accent;save();applyAccent();render();return}
  if(d.lesson){openLesson(d.lesson);return}
