@@ -151,6 +151,7 @@ workflows:
           sleep 20
           echo "=== App cokme raporlari"; ls -t ~/Library/Logs/DiagnosticReports/ | head -8
           for f in $(ls -t ~/Library/Logs/DiagnosticReports/App-*.ips 2>/dev/null | head -1); do python3 "$CM_BUILD_DIR/ips_oku.py" "$f"; done
+          echo "=== surec calisiyor mu"; xcrun simctl spawn "$UDID" launchctl list | grep -i dilbaz || echo "SUREC YOK (kapandi)"
           echo "=== App sureci gunlugu"; xcrun simctl spawn "$UDID" log show --last 5m --style compact --info --debug --predicate 'process == "App" AND (messageType == fault OR messageType == error OR eventMessage CONTAINS "rash" OR eventMessage CONTAINS "xception" OR eventMessage CONTAINS "Fatal")' 2>&1 | cut -c1-400 | head -60
           for f in konsol.txt Info.plist.txt; do echo "=== $f"; head -c 4000 "$CM_BUILD_DIR/cokme/$f"; done
           echo "=== paket"; head -40 "$CM_BUILD_DIR/cokme/paket-icerigi.txt"
