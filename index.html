@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dilbaz Berra</title>
 <meta name="theme-color" content="#2F6BFF">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -191,6 +191,7 @@ main{min-height:0;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch}
 @media (min-width:480px){#app{top:16px;bottom:16px;max-height:900px}}
 
 #lesson{touch-action:pan-y;will-change:transform}
+html,body,button,#app{touch-action:manipulation;-webkit-text-size-adjust:100%}
 #lesson.on{animation:lin .3s cubic-bezier(.2,.85,.25,1)}
 #lesson.out{animation:lout .23s cubic-bezier(.4,0,.8,.4) forwards}
 @keyframes lin{from{transform:translateX(100%)}to{transform:none}}
@@ -431,7 +432,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.25.2';
+const VER='1.25.3';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -1009,7 +1010,7 @@ document.addEventListener('click',e=>{
  if(d.act==='gheart2'){if((S.gems||0)>=10){S.gems-=10;S.hearts=5;save();closeLesson()}return}
  if(d.act==='buyfreeze'){if((S.freezes||0)>=2)toast('En fazla 2 dondurucu taşıyabilirsin');else if(S.xp<50)toast('50 XP gerekli');else{S.xp-=50;S.freezes=(S.freezes||0)+1;save();toast('Seri dondurucu alındı ❄️');render()}return}
  if(d.goal){S.goal=+d.goal;save();render();return}
- if(d.tab){S.tab=d.tab;render();return}
+ if(d.tab){S.tab=d.tab;render();const vv=$('#view');vv.scrollTop=0;vv.scrollTo&&vv.scrollTo(0,0);window.scrollTo(0,0);return}
  if(d.mode!==undefined){S.mode=d.mode;save();applyAccent();render();return}
  if(d.accent!==undefined){S.accent=+d.accent;save();applyAccent();render();return}
  if(d.lesson){openLesson(d.lesson);return}
@@ -1103,6 +1104,7 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigat
  }
  l.addEventListener('pointerup',end);l.addEventListener('pointercancel',end);
 })();
+['gesturestart','gesturechange','gestureend'].forEach(g=>document.addEventListener(g,e=>e.preventDefault()));
 applyAccent();render();if(!S.level)showLevel();
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)remCheck()});setTimeout(remCheck,1500);if(NATIVE)setTimeout(remSync,1500);
 if(S.note){toast(S.note);S.note='';save()}
