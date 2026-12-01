@@ -22,7 +22,7 @@ workflows:
           - kasa-dist
       vars:
         APP_SURUM: "1.0.0"
-        APP_STORE_APP_ID: "0"   # Apple Kimligi (sayi) gelince buraya yazilir
+        APP_STORE_APP_ID: "6841350236"
     scripts:
       - name: Proje zip dosyasini ac ve uygulama dosyalarini yerlestir
         script: |
