@@ -356,7 +356,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.21.1';
+const VER='1.21.2';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -561,7 +561,7 @@ function unlocked(i){return S.free||i===0||i<=(S.skip||0)||S.done.includes(ALL[i
 
 /* ---------- ana ekran ---------- */
 function renderTop(){
- $('#top').innerHTML=`<div class="brand">${bird(30)}Dilbaz</div><div class="stats">
+ $('#top').innerHTML=`<div class="brand">${bird(30,'ok',1)}Dilbaz</div><div class="stats">
  <span class="stat fire">${FLAME}${S.streak}</span><span class="stat xp">${BOLT}${S.xp}</span><span class="stat heart">${HEART}${S.hearts}</span><span class="stat">💎${S.gems||0}</span></div>`;
 }
 function renderTabs(){
@@ -707,7 +707,7 @@ function paintFoot(){
   f.className='lf '+(good?'good':'bad');
   const ans=(q.t==='mc'||q.t==='type'||q.t==='say')?q.ans:q.t==='build'?q.en:'';
   const msg=good?['Harika!','Mükemmel!','Tam isabet!','Süpersin!'][L.i%4]:['Olmadı','Üzülme, düzelir','Bir dahaki sefere!'][L.i%3];
-  f.innerHTML=`<div class="mf" style="color:var(--brand)">${bird(46,good?'happy':'sad',good?3:0)}<div class="fb" style="margin:0">${msg}${!good&&ans?`<small>Doğru cevap: ${ans}</small>`:''}</div></div>
+  f.innerHTML=`<div class="mf" style="color:var(--brand)">${bird(46,good?'happy':'sad',good?3:2)}<div class="fb" style="margin:0">${msg}${!good&&ans?`<small>Doğru cevap: ${ans}</small>`:''}</div></div>
    <button class="btn ${good?'good':'bad'}" data-act="next">Devam</button>`;
  }
 }
