@@ -80,6 +80,8 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 #lesson.on{display:flex}
 .lh{display:flex;align-items:center;gap:12px;padding:14px 16px}
 .x-btn{font-size:26px;color:var(--mute);line-height:1;padding:4px 8px}
+.lh .x-btn{flex:none;width:44px;height:36px;padding:0;border-radius:999px;font-size:18px;font-weight:900;color:var(--ink);background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--line);box-shadow:0 3px 0 var(--line),0 6px 12px rgba(24,33,47,.14);display:inline-flex;align-items:center;justify-content:center;transition:transform .1s,box-shadow .1s}
+.lh .x-btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--line),0 1px 3px rgba(24,33,47,.14)}
 .bar{flex:1;height:16px;border-radius:8px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--good);border-radius:8px;transition:width .3s;box-shadow:inset 0 5px 0 rgba(255,255,255,.25)}
 .lb{flex:1;overflow-y:auto;padding:8px 20px;display:flex;flex-direction:column;gap:16px}
@@ -432,7 +434,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.25.4';
+const VER='1.25.5';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
