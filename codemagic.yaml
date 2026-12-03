@@ -21,7 +21,7 @@ workflows:
         certificates:
           - kasa-dist
       vars:
-        APP_SURUM: "1.0.3"
+        APP_SURUM: "1.0.4"
         APP_STORE_APP_ID: "6841350236"
     scripts:
       - name: Proje zip dosyasini ac ve uygulama dosyalarini yerlestir
