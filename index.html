@@ -785,7 +785,7 @@ function showLevel(){
  $('#lesson').innerHTML=`<div class="center"><div style="color:var(--brand)">${bird(96,'happy',1)}</div><h1>İngilizceni nasıl bulursun?</h1><p>Sana uygun yerden başlayalım.</p>
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
-const VER='1.0.8';
+const VER='1.0.9';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -923,6 +923,7 @@ function aboutPanel(){
  ${it('🔔','Hatırlatmalar isteğe bağlı','Bildirimleri Profil’den açıp kapatabilirsin.')}
  <div style="display:flex;gap:12px;padding:12px 0 2px"><span style="font-size:24px;line-height:1.2">⏳</span><div style="flex:1"><b style="font-size:15px">Mola ver</b><div style="color:var(--mute);font-size:14px;line-height:1.5;margin-top:2px;font-weight:700">Kısa ve düzenli çalışmak, uzun süre ekrana bakmaktan daha verimli.</div></div></div></div>
  <div class="card"><b style="font-size:17px">İletişim</b><div style="color:var(--mute);font-size:14px;line-height:1.7;margin-top:6px;font-weight:700">Soru, öneri ve hata bildirimi için:<br><a href="mailto:destek@hudhudapps.com" style="color:var(--brand)">destek@hudhudapps.com</a><br>Gizlilik politikası ve veri silme bilgileri: <a href="https://www.hudhudapps.com" target="_blank" rel="noopener" style="color:var(--brand)">www.hudhudapps.com</a></div></div>
+ <div class="card" style="padding:0;overflow:hidden;flex-shrink:0"><a href="https://apps.apple.com/app/id6841350236?action=write-review" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:7px 16px;text-decoration:none;color:inherit"><span style="width:28px;height:28px;border-radius:8px;background:color-mix(in srgb, var(--brand) 12%, transparent);color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg></span><span style="flex:1;font-size:15px;color:var(--ink);font-weight:700">App Store'da oy ver</span><span style="color:var(--mute);font-size:15px;flex:none">↗</span></a></div>
  <div style="display:flex;align-items:center;gap:10px;margin:4px 2px 8px"><span style="width:4px;height:15px;border-radius:2px;background:var(--brand)"></span><b style="font-size:12px;font-weight:800;letter-spacing:.01em;color:var(--brand);text-transform:uppercase">Uygulamalarımız</b></div>
  <div class="card" style="padding:0;overflow:hidden;flex-shrink:0">${[
   ['📒','Kasa Defteri CK','https://apps.apple.com/app/id6833670975'],
