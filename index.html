@@ -88,8 +88,17 @@ h2{font-size:22px;font-weight:900;margin-bottom:12px}
 #lesson.on{display:flex}
 .lh{display:flex;align-items:center;gap:12px;padding:14px 16px}
 .x-btn{font-size:26px;color:var(--mute);line-height:1;padding:4px 8px}
-.lh .x-btn{flex:none;width:44px;height:36px;padding:0;border-radius:999px;font-size:18px;font-weight:900;color:var(--ink);background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--line);box-shadow:0 3px 0 var(--line),0 6px 12px rgba(24,33,47,.14);display:inline-flex;align-items:center;justify-content:center;transition:transform .1s,box-shadow .1s}
-.lh .x-btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--line),0 1px 3px rgba(24,33,47,.14)}
+/* yuvarlak kapatma tuşu: çap 38, dokunma alanı 44; kenar boşlukları eski 44x36 kutuyu korur, yanındakiler oynamaz */
+.kx{--kx:38px;--kx-ic:#fff;--kx-kn:rgba(20,18,16,.3);--kx-ok:#1c1b1a;--kx-pr:#fff;position:relative;flex:none;width:var(--kx);height:var(--kx);padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--kx-ok);background:var(--kx-ic);box-shadow:inset 0 0 0 .67px var(--kx-kn),inset 0 1.9px .8px -.3px var(--kx-pr),0 1px 4px rgba(0,0,0,.09);transition:transform .12s}
+.kx svg{width:36%;height:36%;display:block;pointer-events:none}
+.kx:active{transform:scale(.94)}
+.kx::after{content:"";position:absolute;inset:-3px;border-radius:50%}
+.lh .kx{margin:-1px 3px}
+.kxs{position:relative;font-size:18px;color:transparent}
+.kxs .kx{--kx:28px;position:absolute;left:50%;top:50%;margin:-14px 0 0 -14px}
+.kxs .kx::after{inset:-8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kx{--kx-ic:#434C5E;--kx-kn:rgba(255,255,255,.28);--kx-ok:#fff;--kx-pr:rgba(255,255,255,.22)}}
+:root[data-theme="dark"] .kx{--kx-ic:#434C5E;--kx-kn:rgba(255,255,255,.28);--kx-ok:#fff;--kx-pr:rgba(255,255,255,.22)}
 .bar{flex:1;height:16px;border-radius:8px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--good);border-radius:8px;transition:width .3s;box-shadow:inset 0 5px 0 rgba(255,255,255,.25)}
 .lb{flex:1;overflow-y:auto;padding:8px 20px;display:flex;flex-direction:column;gap:16px}
@@ -814,6 +823,7 @@ function showLevel(){
  <div class="opts" style="width:100%"><button class="opt" data-level="0">🌱 Yeni başlıyorum</button><button class="opt" data-level="1">🌿 Biraz biliyorum</button><button class="opt" data-level="2">🌳 İyi biliyorum</button></div></div>`;
 }
 const VER='1.0.9';
+const XI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg>';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const NP=n=>(NATIVE&&Capacitor.Plugins)?Capacitor.Plugins[n]:null;
 async function remSync(){
@@ -867,7 +877,7 @@ function ptQs(st){
 function ptStart(){PT={st:0,i:0,ok:0,qs:ptQs(0),sel:null,pass:-1};ptShow()}
 function ptShow(){
  const q=PT.qs[PT.i];
- $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="ptquit" aria-label="Çık">✕</button><div class="bar"><i style="width:${(PT.st*3+PT.i)/15*100}%"></i></div><span class="lvl">${PSTG[PT.st][0]}</span></div><div class="lb"><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${PT.sel===k?'sel':''}" data-act="ptopt" data-k="${k}">${o}</button>`).join('')}</div></div><div class="lf"><button class="btn" data-act="ptnext" ${PT.sel===null?'disabled':''}>Devam</button></div>`;
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn kx" data-act="ptquit" aria-label="Çık">${XI}</button><div class="bar"><i style="width:${(PT.st*3+PT.i)/15*100}%"></i></div><span class="lvl">${PSTG[PT.st][0]}</span></div><div class="lb"><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt ${PT.sel===k?'sel':''}" data-act="ptopt" data-k="${k}">${o}</button>`).join('')}</div></div><div class="lf"><button class="btn" data-act="ptnext" ${PT.sel===null?'disabled':''}>Devam</button></div>`;
  $('#lesson').classList.add('on');
 }
 function ptNext(){
@@ -938,7 +948,7 @@ function storyCard(){
 }
 function aboutPanel(){
  const it=(e,t,d)=>`<div style="display:flex;gap:12px;padding:12px 0;border-bottom:2px solid var(--line)"><span style="font-size:24px;line-height:1.2">${e}</span><div style="flex:1"><b style="font-size:15px">${t}</b><div style="color:var(--mute);font-size:14px;line-height:1.5;margin-top:2px;font-weight:700">${d}</div></div></div>`;
- $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="close" aria-label="Kapat">✕</button><b style="flex:1;font-size:20px;font-weight:900">Hakkında</b></div><div class="lb" style="gap:14px;padding-bottom:24px">
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn kx" data-act="close" aria-label="Kapat">${XI}</button><b style="flex:1;font-size:20px;font-weight:900">Hakkında</b></div><div class="lb" style="gap:14px;padding-bottom:24px">
  <div style="text-align:center;color:var(--brand)">${bird(84,'happy',1)}<div style="font-size:24px;font-weight:900;color:var(--ink);margin-top:4px">Dilbaz Berra</div><div style="color:var(--mute);font-size:14px;margin-top:4px;line-height:1.5">İngilizceyi sevdirmek için yapılmış küçük bir uygulama.</div><div style="font-size:12px;color:var(--mute);margin-top:6px">Sürüm ${VER}</div></div>
  <div class="card"><b style="font-size:17px">Bu uygulama ne?</b><div style="color:var(--mute);font-size:14px;line-height:1.55;margin-top:6px;font-weight:700">Kelime ve cümle pratiğiyle İngilizceye ısınmanı sağlayan, eğlenceli bir çalışma arkadaşı. Resmî bir eğitim ürünü ya da öğretmen yerine geçen bir yöntem olma iddiamız yok. Amacımız, İngilizceyi biraz daha sevdirmek.</div></div>
  <div class="card"><b style="font-size:17px">Bilmen gerekenler</b>
@@ -972,16 +982,16 @@ const LEVELS=[
 ];
 function lvStat(v){const us=UNITS.slice(v.a,v.b),ls=us.flatMap(u=>u.ls),dn=ls.filter(l=>S.done.includes(l.id)).length,ws=new Set(ls.flatMap(l=>l.words.map(w=>w[0]))).size;return{ls:ls.length,dn,ws}}
 function levelPanel(){
- $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="sclose" aria-label="Kapat">✕</button><b style="flex:1">Seviyeler</b></div><div class="lb">${LEVELS.map(v=>{const t=lvStat(v),pc=Math.round(t.dn/t.ls*100);return `<div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:30px">${v.e}</span><div style="flex:1"><b>${v.n}</b><br><small style="color:var(--mute)">${v.c} · ${t.ws} kelime · ${t.ls} ünite</small></div><span class="dp" style="background:var(--line);color:var(--ink)">%${pc}</span></div><div class="bar" style="height:8px;margin:10px 0"><i style="width:${pc}%"></i></div><div style="font-size:14px;line-height:1.45">${v.d}</div><div style="font-size:13px;color:var(--mute);margin-top:6px">🎯 ${v.g}</div></div>`}).join('')}</div>`;
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn kx" data-act="sclose" aria-label="Kapat">${XI}</button><b style="flex:1">Seviyeler</b></div><div class="lb">${LEVELS.map(v=>{const t=lvStat(v),pc=Math.round(t.dn/t.ls*100);return `<div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:30px">${v.e}</span><div style="flex:1"><b>${v.n}</b><br><small style="color:var(--mute)">${v.c} · ${t.ws} kelime · ${t.ls} ünite</small></div><span class="dp" style="background:var(--line);color:var(--ink)">%${pc}</span></div><div class="bar" style="height:8px;margin:10px 0"><i style="width:${pc}%"></i></div><div style="font-size:14px;line-height:1.45">${v.d}</div><div style="font-size:13px;color:var(--mute);margin-top:6px">🎯 ${v.g}</div></div>`}).join('')}</div>`;
  $('#lesson').classList.add('on');
 }
 function storyList(){
- $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="sclose" aria-label="Kapat">✕</button><b style="flex:1">Hikâyeler</b></div><div class="lb">${STORIES.map(x=>`<button class="opt" data-act="sopen" data-story="${x.id}"><span style="font-size:26px">${x.e}</span><span style="flex:1">${x.t}</span>${(S.stories||{})[x.id]?'<span>✅</span>':''}</button>`).join('')}</div>`;
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn kx" data-act="sclose" aria-label="Kapat">${XI}</button><b style="flex:1">Hikâyeler</b></div><div class="lb">${STORIES.map(x=>`<button class="opt" data-act="sopen" data-story="${x.id}"><span style="font-size:26px">${x.e}</span><span style="flex:1">${x.t}</span>${(S.stories||{})[x.id]?'<span>✅</span>':''}</button>`).join('')}</div>`;
  $('#lesson').classList.add('on');
 }
 function storyRead(id){
  const x=STORIES.find(y=>y.id===id);if(!x)return;SV={id,open:{}};
- $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="stories" aria-label="Geri">✕</button><b style="flex:1">${x.e} ${x.t}</b></div><div class="lb">
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn kx" data-act="stories" aria-label="Geri">${XI}</button><b style="flex:1">${x.e} ${x.t}</b></div><div class="lb">
  <small style="color:var(--mute)">Satıra dokun: Türkçesi · 🔊: dinle</small>
  ${x.L.map((l,k)=>`<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="opt" data-act="stog" data-k="${k}" style="flex:1;text-align:left;display:block"><small style="color:var(--mute)">${l[0]}</small><div style="font-size:17px;font-weight:800">${l[1]}</div><div id="tr${k}" style="display:none;color:var(--mute);margin-top:4px">${l[2]}</div></button><button class="say" data-say="${l[1].replace(/"/g,'')}" aria-label="Dinle">🔊</button></div>`).join('')}
  <button class="btn" data-act="sq" data-story="${id}" style="margin-top:16px">Soruları çöz</button></div>`;
@@ -1289,7 +1299,7 @@ function lgView(){
  const k=(new Date().getDay()+6)%7,left=7-k;
  let res='';
  if(S.lgres){const r=S.lgres,msg=r.res==='up'?`🎉 ${r.rank}. oldun, <b>${LG[r.to][0]} Ligi</b>'ne yükseldin! +10 💎`:r.res==='down'?`${r.rank}. oldun, <b>${LG[r.to][0]} Ligi</b>'ne düştün. Bu hafta geri çık!`:`${r.rank}. oldun, <b>${LG[r.to][0]} Ligi</b>'nde kaldın.`;
-  res=`<div class="card" style="margin-bottom:10px;border-color:${r.res==='up'?'var(--good)':r.res==='down'?'#E04B4B':'var(--line)'}"><div style="display:flex;gap:10px;align-items:center"><span style="font-size:28px">${r.res==='up'?'🚀':r.res==='down'?'📉':'🏁'}</span><span style="flex:1;font-size:14px">Geçen hafta: ${msg}</span><button data-act="lgok" aria-label="Kapat" style="font-size:18px;color:var(--mute)">✕</button></div></div>`}
+  res=`<div class="card" style="margin-bottom:10px;border-color:${r.res==='up'?'var(--good)':r.res==='down'?'#E04B4B':'var(--line)'}"><div style="display:flex;gap:10px;align-items:center"><span style="font-size:28px">${r.res==='up'?'🚀':r.res==='down'?'📉':'🏁'}</span><span style="flex:1;font-size:14px">Geçen hafta: ${msg}</span><button class="kxs" data-act="lgok" aria-label="Kapat">✕<span class="kx">${XI}</span></button></div></div>`}
  const n=rows.length;
  const list=rows.map((p,i)=>{
   const up=i<3&&tier<LG.length-1,dn=i>=n-3&&tier>0,zone=up?'<i style="color:var(--good);font-style:normal;font-size:12px">▲</i>':dn?'<i style="color:#E04B4B;font-style:normal;font-size:12px">▼</i>':'<i style="width:10px"></i>';
@@ -1358,7 +1368,7 @@ function paintPQ(){
  const fb=ok?`<div class="card" style="background:color-mix(in srgb,var(--good) 18%,var(--card));border-color:var(--good);text-align:center;font-weight:900;font-size:18px">Doğru! 🎉${PQ.typo?`<small style="display:block;font-weight:700;color:var(--mute)">Doğrusu: ${esc(w.en)}</small>`:''}</div>`
  :bad?`<div class="card" style="background:color-mix(in srgb,#E04B4B 12%,var(--card));border-color:#E04B4B;text-align:center;font-weight:900">Doğrusu: <span style="color:var(--brand)">${esc(w.en)}</span></div>`
  :`<div style="text-align:center;color:var(--mute);font-size:20px;letter-spacing:2px;font-weight:800;min-height:28px">${PQ.hint?pqMask(w,PQ.hint-1):''}</div>`;
- $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="pqquit" aria-label="Çık">✕</button><div class="bar"><i style="width:${PQ.i/PQ.items.length*100}%"></i></div><span class="stat xp">${BOLT}${PQ.got*2}</span></div>
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn kx" data-act="pqquit" aria-label="Çık">${XI}</button><div class="bar"><i style="width:${PQ.i/PQ.items.length*100}%"></i></div><span class="stat xp">${BOLT}${PQ.got*2}</span></div>
  <div class="lb"><div class="q">İngilizcesini yaz</div>
  <div class="card kk" style="text-align:center;padding:22px 16px"><div class="big ${eA(w.e)}" style="font-size:96px;line-height:1.1">${w.e}</div><div style="font-size:18px;font-weight:800;margin-top:8px;color:var(--mute)">${esc(w.tr)}</div></div>
  <input id="pqi" class="ti" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="İngilizcesi…" value="${esc(PQ.val)}" ${ok||bad?'disabled':''} style="font-size:22px;text-align:center;padding:14px">${fb}
@@ -1439,7 +1449,7 @@ function paintSpeak(){
  const fb=ok?`<div class="card" style="background:color-mix(in srgb,var(--good) 18%,var(--card));border-color:var(--good);text-align:center;font-weight:900;font-size:18px">Harika! 🎉 <small style="display:block;font-weight:700;color:var(--mute)">Duyduğum: ${esc(SP.heard)}</small></div>`
   :bad?`<div class="card" style="background:color-mix(in srgb,#E04B4B 12%,var(--card));border-color:#E04B4B;text-align:center;font-weight:900">${SP.heard?`Şunu duydum: “${esc(SP.heard)}”`:'Seni duyamadım'}<small style="display:block;font-weight:700;color:var(--mute)">Dinle ve bir daha dene</small></div>`
   :`<div style="text-align:center;color:var(--mute);font-size:14px;min-height:20px">${rec?'Dinliyorum… şimdi söyle':'Mikrofona dokun ve yüksek sesle söyle'}</div>`;
- $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="spquit" aria-label="Çık">✕</button><div class="bar"><i style="width:${SP.i/SP.items.length*100}%"></i></div><span class="stat xp">${BOLT}${SP.got*3}</span></div>
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn kx" data-act="spquit" aria-label="Çık">${XI}</button><div class="bar"><i style="width:${SP.i/SP.items.length*100}%"></i></div><span class="stat xp">${BOLT}${SP.got*3}</span></div>
  <div class="lb"><div class="q">Şunu söyle</div>
  <div class="card" style="text-align:center;padding:24px 16px"><div style="font-size:${it[0].length>14?'26':'38'}px;font-weight:900;line-height:1.2">${esc(it[0])}</div><div style="font-size:18px;font-weight:800;margin-top:8px;color:var(--brand)">${esc(it[1])}</div>${set.tip?`<div style="font-size:13px;font-weight:700;color:var(--mute);margin-top:10px">💡 ${set.tip}</div>`:''}</div>
  <div style="display:flex;justify-content:center;gap:18px;align-items:center;margin:6px 0"><button class="say" data-say="${esc(it[0])}" aria-label="Dinle">🔊</button><button class="mic${rec?' rec':''}" data-act="spmic" aria-label="Konuş">🎤</button></div>${fb}</div>
@@ -1472,7 +1482,7 @@ function finishSpeak(){
 }
 
 function head(){
- return `<div class="lh"><button class="x-btn" data-act="quit" aria-label="Dersten çık">✕</button><div class="bar"><i style="width:${L.ok/L.total*100}%"></i></div>${L.lv?`<span class="lvl">Seviye ${L.lv}</span>`:''}<span class="stat heart">${HEART}${S.hearts}</span></div>`;
+ return `<div class="lh"><button class="x-btn kx" data-act="quit" aria-label="Dersten çık">${XI}</button><div class="bar"><i style="width:${L.ok/L.total*100}%"></i></div>${L.lv?`<span class="lvl">Seviye ${L.lv}</span>`:''}<span class="stat heart">${HEART}${S.hearts}</span></div>`;
 }
 function showQ(){
  const q=L.qs[L.i];L.sel=null;L.typed='';L.state='ask';L.built=[];L.matched=[];L.mt=null;L.fail=false;
@@ -1666,7 +1676,7 @@ function openPicker(m){
  const row=(id,ic,t,sub,done)=>`<button class="opt" data-sec="${id}"><span style="font-size:26px">${ic}</span><span style="flex:1">${t}<br><small style="color:var(--mute);font-size:12px">${sub}</small></span>${done?'<span aria-label="Tamamlandı" style="flex:none;width:26px;height:26px;border-radius:50%;background:var(--good);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900">✓</span>':''}</button>`;
  const secs=ORDER.map(id=>{const l=ALL.find(x=>x.id===id),n=WP.filter(w=>w.s===id&&S.learned.includes(w.en)).length;return row(id,l.icon,l.title,`${n}/${l.words.length} kelime öğrenildi`,n>=l.words.length)}).join('');
  $('#lesson').classList.add('on');
- $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="close" aria-label="Kapat">✕</button><b style="font-size:20px;font-weight:900">${m==='cards'?'Hangi bölümden kelime öğrenelim?':'Hangi bölümden cümle kuralım?'}</b></div><div class="lb"><div class="opts">${row('all','🎲','Karışık','Tüm bölümler')}${secs}</div></div>`;
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn kx" data-act="close" aria-label="Kapat">${XI}</button><b style="font-size:20px;font-weight:900">${m==='cards'?'Hangi bölümden kelime öğrenelim?':'Hangi bölümden cümle kuralım?'}</b></div><div class="lb"><div class="opts">${row('all','🎲','Karışık','Tüm bölümler')}${secs}</div></div>`;
 }
 function openSents(sec='all'){
  const ss=genSents(sec);
@@ -1687,7 +1697,7 @@ function openCards(sec='all'){
 }
 function paintCard(){
  const w=W.q[0];if(!w)return finishCards();
- $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="wquit" aria-label="Çık">✕</button><div class="bar"><i style="width:${W.got/W.total*100}%"></i></div><span class="stat xp">${BOLT}${W.got}/${W.total}</span></div>
+ $('#lesson').innerHTML=`<div class="lh"><button class="x-btn kx" data-act="wquit" aria-label="Çık">${XI}</button><div class="bar"><i style="width:${W.got/W.total*100}%"></i></div><span class="stat xp">${BOLT}${W.got}/${W.total}</span></div>
  <div class="lb"><div class="q">Yeni kelime</div>
  <button class="card" data-act="wflip" style="width:100%;padding:28px 16px;text-align:center"><div class="big ${eA(w.e)}">${w.e}</div><div style="font-size:34px;font-weight:900">${w.en}</div>
  <div style="font-size:24px;font-weight:800;margin-top:10px;color:${W.flip?'var(--brand)':'var(--mute)'}">${W.flip?w.tr:'Anlamı için dokun'}</div></button>
