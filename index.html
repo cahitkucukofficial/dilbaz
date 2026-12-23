@@ -224,6 +224,34 @@ html,body,button,#app{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .swsh>div{width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:swu .25s cubic-bezier(.2,.85,.25,1)}
 @keyframes swf{from{opacity:0}}@keyframes swu{from{transform:translateY(100%)}}
 .swedge{position:absolute;left:0;top:0;bottom:0;width:24px;z-index:6}
+/* klavye açıkken: #app klavyenin üstünde kalan alana sığar (--kh = o alanın yüksekliği), soru sıkışır */
+.kq{display:contents}
+#app.kb{bottom:auto;max-height:none}
+#app.kb .tabs{display:none}
+#app.kb #view:has(#bs){padding-bottom:45vh}
+#app.kb #lesson .lh{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}
+#app.kb #lesson .lf{padding-top:10px;padding-bottom:14px}
+#app.kb .lb{gap:10px;padding-top:4px;padding-bottom:8px}
+#app.kb .kq{display:flex;align-items:center;gap:14px}
+#app.kb .kq .big{font-size:48px;padding:0}
+#app.kb .kq .card{flex:1;padding:8px 14px;font-size:24px!important}
+#app.kb .kk{padding:10px 16px!important}
+#app.kb .kk .big{font-size:clamp(44px,calc(var(--kh)*.5 - 190px),96px)!important;padding:0}
+#app.kb .kk .big+div{margin-top:4px!important}
+#app.kb.kbs #lesson .ti{padding:8px!important}
+#app.kb.kbs .kk{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 14px!important}
+#app.kb.kbs .kk .big{font-size:40px!important}
+#app.kb.kbs .kk .big+div{margin-top:0!important}
+#app.kb.kbs #lesson .btn{padding:11px}
+#app.kb.kbx #lesson .lh{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:4px}
+#app.kb.kbx #lesson .lf{padding-top:7px;padding-bottom:11px}
+#app.kb.kbx #lesson .btn{padding:8px}
+#app.kb.kbx .lb{gap:6px;padding-top:2px;padding-bottom:4px}
+#app.kb.kbx .q{font-size:16px}
+#app.kb.kbx #lesson .ti{padding:4px!important;font-size:18px!important}
+#app.kb.kbx .kq .big,#app.kb.kbx .kk .big{font-size:26px!important}
+#app.kb.kbx .kq .card{padding:4px 10px;font-size:18px!important;line-height:1.2}
+#app.kb.kbx .kk{padding:2px 12px!important}
 </style>
 </head>
 <body>
@@ -1190,7 +1218,7 @@ function openLesson(id){
  const c=pr?0:(S.crowns[id]||0),lv=pr?2:Math.min(3,c+1),qq=makeQs(l,lv);L={l,lv:pr?0:lv,qs:qq,i:0,total:qq.length,ok:0,first:0,sel:null,state:'ask',built:[],bank:[],mt:null,matched:[],wrongTried:false};
  $('#lesson').classList.add('on');showQ();
 }
-let HT=0;function hideLesson(){const l=$('#lesson'),t=++HT;l.classList.add('out');setTimeout(()=>{if(t===HT){l.classList.remove('on','out');l.style.cssText=''}},400)}
+let HT=0;function hideLesson(){const l=$('#lesson'),t=++HT,a=document.activeElement;if(a&&a!==document.body&&l.contains(a))a.blur();l.classList.add('out');setTimeout(()=>{if(t===HT){l.classList.remove('on','out');l.style.cssText=''}},400)}
 
 /* ---------- seri tatili, geri alma ---------- */
 function revCheck(){
@@ -1332,11 +1360,11 @@ function paintPQ(){
  :`<div style="text-align:center;color:var(--mute);font-size:20px;letter-spacing:2px;font-weight:800;min-height:28px">${PQ.hint?pqMask(w,PQ.hint-1):''}</div>`;
  $('#lesson').innerHTML=`<div class="lh"><button class="x-btn" data-act="pqquit" aria-label="Çık">✕</button><div class="bar"><i style="width:${PQ.i/PQ.items.length*100}%"></i></div><span class="stat xp">${BOLT}${PQ.got*2}</span></div>
  <div class="lb"><div class="q">İngilizcesini yaz</div>
- <div class="card" style="text-align:center;padding:22px 16px"><div class="big ${eA(w.e)}" style="font-size:96px;line-height:1.1">${w.e}</div><div style="font-size:18px;font-weight:800;margin-top:8px;color:var(--mute)">${esc(w.tr)}</div></div>
+ <div class="card kk" style="text-align:center;padding:22px 16px"><div class="big ${eA(w.e)}" style="font-size:96px;line-height:1.1">${w.e}</div><div style="font-size:18px;font-weight:800;margin-top:8px;color:var(--mute)">${esc(w.tr)}</div></div>
  <input id="pqi" class="ti" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="İngilizcesi…" value="${esc(PQ.val)}" ${ok||bad?'disabled':''} style="font-size:22px;text-align:center;padding:14px">${fb}
  ${ok||bad?`<div style="text-align:center"><button class="say" data-say="${esc(w.en)}" aria-label="Dinle">🔊</button></div>`:''}</div>
  <div class="lf">${ok||bad?'<button class="btn good" data-act="pqnext">Devam</button>':`<div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><button class="btn ghost" data-act="pqhint">İpucu</button><button class="btn" data-act="pqcheck">Kontrol et</button></div>`}</div>`;
- if(!ok&&!bad){const i=$('#pqi');if(i)setTimeout(()=>i.focus(),50)}
+ if(!ok&&!bad){const i=$('#pqi');if(i)setTimeout(()=>i.focus({preventScroll:true}),50)}
 }
 function pqCheck(){
  if(!PQ||PQ.st!=='ask')return;const i=$('#pqi');const val=i?i.value:'';if(!val.trim())return;
@@ -1452,7 +1480,7 @@ function showQ(){
  if(q.t==='mc'){
   b=`<div class="q">${q.q}</div>${q.listen?`<button class="say" data-say="${q.w||q.ans}" aria-label="Dinle">🔊</button>`:q.sent?`<div class="card" style="font-size:20px;line-height:1.7">${q.sent}</div>`:q.pic?'':`<div class="big ${eA(q.emoji)}">${q.emoji}</div>`}${q.pic?`<div class="opts" style="grid-template-columns:1fr 1fr">${q.opts.map((o,k)=>`<button class="opt" data-opt="${k}" style="justify-content:center;font-size:52px;padding:16px"><span class="${eA(o)}" style="display:inline-block">${o}</span></button>`).join('')}</div>`:`<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-opt="${k}"><kbd>${k+1}</kbd>${o}</button>`).join('')}</div>`}`;
  }else if(q.t==='type'){
-  b=`<div class="q">${q.q}</div><div class="big ${eA(q.emoji)}">${q.emoji}</div><div class="card" style="text-align:center;font-size:26px;font-weight:900">${q.show}</div><input id="ti" class="ti" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Buraya yaz">${q.hint?`<small style="color:var(--mute)">${q.hint}</small>`:''}`;
+  b=`<div class="q">${q.q}</div><div class="kq"><div class="big ${eA(q.emoji)}">${q.emoji}</div><div class="card" style="text-align:center;font-size:26px;font-weight:900">${q.show}</div></div><input id="ti" class="ti" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Buraya yaz">${q.hint?`<small style="color:var(--mute)">${q.hint}</small>`:''}`;
  }else if(q.t==='say'){
   b=`<div class="q">Sesli söyle</div><div class="big ${eA(q.emoji)}">${q.emoji}</div><div class="card" style="text-align:center;font-size:30px;font-weight:900">${q.ans}<div style="font-size:16px;color:var(--mute);font-weight:700">${q.tr}</div></div><div style="display:flex;gap:16px;justify-content:center"><button class="say" data-say="${q.ans}" aria-label="Dinle">🔊</button><button class="say" id="mic" data-mic="1" aria-label="Konuş">🎤</button></div>`;
  }else if(q.t==='build'){
@@ -1465,7 +1493,7 @@ function showQ(){
  $('#lesson').innerHTML=head()+`<div class="lb" id="lb">${b}</div><div class="lf" id="lf"></div>`;
  if(q.t==='build')paintBuild();if(q.t==='match')paintMatch();paintFoot();
  if(q.listen)setTimeout(()=>speak(q.ans),250);
- if(q.t==='type')setTimeout(()=>{const i=$('#ti');if(i)i.focus()},150);
+ if(q.t==='type')setTimeout(()=>{const i=$('#ti');if(i)i.focus({preventScroll:true})},150);
 }
 function paintBuild(){
  $('#ans').innerHTML=L.built.map(k=>`<button class="chip" data-un="${k}">${L.bank[k]}</button>`).join('');
@@ -1838,6 +1866,38 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigat
   }
  }
  l.addEventListener('pointerup',end);l.addEventListener('pointercancel',end);
+})();
+/* ---------- klavye ---------- iOS klavyeyi sayfanın üstüne açar ve kutuyu ortalamak için bütün sayfayı kaydırır.
+   #app'i klavyenin üstünde kalan alana sığdırınca kaydırmaya gerek kalmaz; klavye kapanınca ölçüler geri alınır. */
+(function(){
+ const vv=window.visualViewport,app=$('#app');if(!vv)return;
+ let acik=false,raf=0,geri=null;
+ const alan=()=>{const a=document.activeElement;return a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(file|checkbox|radio|time)$/.test(a.type)))?a:null};
+ const sifir=()=>{if(window.scrollY||window.scrollX)window.scrollTo(0,0)};
+ function goster(){ // yazılan kutu kendi kaydırma alanında görünsün
+  const a=alan();if(!a||!acik)return;const k=a.closest('main,.lb');if(!k)return;
+  const r=a.getBoundingClientRect(),q=k.getBoundingClientRect(),b=12;let d=0;
+  if(a.id==='bs')d=r.top-q.top-b;else if(r.bottom>q.bottom-b)d=Math.min(r.bottom-q.bottom+b,r.top-q.top-b);else if(r.top<q.top+b)d=r.top-q.top-b;
+  if(Math.abs(d)<1)return;const once=k.scrollTop;k.scrollTop=once+d;
+  geri={k,once:geri&&geri.k===k?geri.once:once};
+ }
+ function olc(){
+  raf=0;const h=vv.height,klavye=Math.abs(vv.scale-1)<.02&&Math.max(window.innerHeight,document.documentElement.clientHeight)-h>120&&(acik||!!alan());
+  if(klavye){
+   const yeni=!acik||app.style.height!==h+'px';acik=true;
+   app.classList.add('kb');app.classList.toggle('kbs',h<430);app.classList.toggle('kbx',h<335);
+   app.style.setProperty('--kh',h+'px');app.style.height=h+'px';sifir();app.style.top=vv.offsetTop+'px';
+   if(yeni)goster();
+  }else if(acik){
+   acik=false;app.classList.remove('kb','kbs','kbx');['--kh','height','top'].forEach(x=>app.style.removeProperty(x));sifir();
+   if(geri&&geri.k.isConnected)geri.k.scrollTop=geri.once;geri=null;
+  }else sifir();
+ }
+ const iste=()=>{if(!raf)raf=requestAnimationFrame(olc)};
+ vv.addEventListener('resize',olc);vv.addEventListener('scroll',iste);window.addEventListener('scroll',iste);
+ document.addEventListener('touchmove',()=>{geri=null},{passive:true}); // elle kaydırdıysa yerine karışma
+ document.addEventListener('focusin',()=>{iste();if(acik)requestAnimationFrame(goster)});
+ document.addEventListener('focusout',()=>setTimeout(iste,350));
 })();
 ['gesturestart','gesturechange','gestureend'].forEach(g=>document.addEventListener(g,e=>e.preventDefault()));
 applyAccent();render();if(!S.level)showLevel();
