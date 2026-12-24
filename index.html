@@ -1619,7 +1619,7 @@ function finish(){
 }
 function showOut(){
  $('#lesson').classList.add('on');
- $('#lesson').innerHTML=`<div class="center"><div style="font-size:80px">💔</div><h1>Kalpların bitti</h1><p>Yenilemek için 20 XP harca ya da daha sonra tekrar dene.</p></div>
+ $('#lesson').innerHTML=`<div class="center"><div style="font-size:80px">💔</div><h1>Kalplerin bitti</h1><p>Yenilemek için 20 XP harca ya da daha sonra tekrar dene.</p></div>
   <div class="lf" style="display:grid;gap:10px"><button class="btn" data-act="refill">Kalpleri yenile (−20 XP)</button>${(S.gems||0)>=10?'<button class="btn" data-act="gheart2">Kalpleri yenile (−10 💎)</button>':''}<button class="btn ghost" data-act="close">Şimdi değil</button></div>`;
 }
 
@@ -1771,7 +1771,7 @@ document.addEventListener('click',e=>{
  if(d.act==='update'){updateApp();return}
  if(d.act==='qclaim'){const q=qToday().find(x=>x.id===d.q),st=qState();if(q&&q.ok&&!q.cl){st.cl.push(q.id);sfx('gem');S.gems=(S.gems||0)+q.g;if(qToday().every(x=>x.cl)&&!st.cl.includes('all')){st.cl.push('all');S.gems+=5;toast('Bonus +5 💎')}else toast('+'+q.g+' 💎');save();render()}return}
  if(d.act==='qmonth'){const mo=monState();if(mo.l>=20&&!mo.c){mo.c=1;sfx('gem');S.gems=(S.gems||0)+15;save();toast('+15 💎');render()}return}
- if(d.act==='gheart'){if(S.hearts>=5)toast('Kalpların dolu');else if((S.gems||0)<10)toast('10 💎 gerekli');else{S.gems-=10;S.hearts=5;save();toast('Kalpler yenilendi ❤️');render()}return}
+ if(d.act==='gheart'){if(S.hearts>=5)toast('Kalplerin dolu');else if((S.gems||0)<10)toast('10 💎 gerekli');else{S.gems-=10;S.hearts=5;save();toast('Kalpler yenilendi ❤️');render()}return}
  if(d.act==='gfreeze'){if((S.freezes||0)>=2)toast('En fazla 2 dondurucu taşıyabilirsin');else if((S.gems||0)<20)toast('20 💎 gerekli');else{S.gems-=20;S.freezes=(S.freezes||0)+1;save();toast('Seri dondurucu alındı ❄️');render()}return}
  if(d.act==='gheart2'){if((S.gems||0)>=10){S.gems-=10;S.hearts=5;save();closeLesson()}return}
  if(d.act==='buyfreeze'){if((S.freezes||0)>=2)toast('En fazla 2 dondurucu taşıyabilirsin');else if(S.xp<50)toast('50 XP gerekli');else{S.xp-=50;S.freezes=(S.freezes||0)+1;save();toast('Seri dondurucu alındı ❄️');render()}return}
