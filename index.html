@@ -1028,7 +1028,7 @@ const IAP={fiyat:{},p:()=>NP('DilbazSatin'),
   try{this.p().addListener('degisti',()=>this.denetle())}catch(e){}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.denetle()})}};
 let PW=null;
-const NEDEN={ders:'Bu ders Seviye 4–6’da, Pro ile açılır.',hikaye:'Bu hikâye Pro ile açılır.',kelime:'Bu bölümün kelimeleri Pro ile açılır.'};
+const NEDEN={ders:'Bu ders Seviye 4–6’da. Pro ile açılır.',hikaye:'Bu hikâye Pro ile açılır.',kelime:'Bu bölümün kelimeleri Pro ile açılır.'};
 function proAc(neden,don){
  if(PRO.on())return;
  const nD=PRO_DERS.size,nH=STORIES.length-HIK_UCRETSIZ,f=(e,t,a)=>`<div class="pf"><span style="font-size:26px">${e}</span><span>${t}<small>${a}</small></span></div>`;
@@ -1247,12 +1247,12 @@ function renderView(){
    const lv=LEVELS.find(v=>v.a===ui);if(lv){const t=lvStat(lv);h+=`<div style="margin:22px 16px -10px;padding:12px 14px;border-radius:18px;border:2px solid var(--line);background:var(--card,transparent)"><b>${lv.e} ${lv.n} <span style="color:var(--mute);font-weight:700">· ${lv.c}</span></b>${proKilit(u.ls[0].id)?' <span class="ptag">PRO</span>':''}<div style="font-size:13px;color:var(--mute);margin-top:4px;line-height:1.4">${lv.d}</div><div style="font-size:12px;color:var(--mute);margin-top:4px">${t.ws} kelime · ${t.dn}/${t.ls} ünite</div></div>`}
    const dn=u.ls.filter(l=>S.done.includes(l.id)).length;
    const sk=u.ls[0].id,isOpen=S.sopen[sk]!==undefined?S.sopen[sk]:ui===curU,pk=proKilit(sk),all=!pk&&dn===u.ls.length,locked=!all&&!u.ls.some((l,k)=>unlocked(idx+k));
-   h+=`<button class="dh ${all?'dn':locked?'lk':''}" data-usec="${sk}" aria-expanded="${isOpen}"><div><small>${u.t}</small><b>${u.n}</b></div>${pk?'<span class="ptag">PRO</span>':''}<span class="dp">${locked&&!pk?'🔒 ':''}${dn}/${u.ls.length}</span><span class="chv" aria-hidden="true">⌄</span></button><div class="dbar"><i style="width:${Math.round(dn/u.ls.length*100)}%"></i></div><div class="dg"${isOpen?'':' hidden'}>`;
+   h+=`<button class="dh ${all?'dn':locked?'lk':''}" data-usec="${sk}" aria-expanded="${isOpen}"><div><small>${u.t}</small><b>${u.n}</b></div>${pk?'<span class="ptag">PRO</span>':`<span class="dp">${locked?'🔒 ':''}${dn}/${u.ls.length}</span>`}<span class="chv" aria-hidden="true">⌄</span></button><div class="dbar"><i style="width:${Math.round(dn/u.ls.length*100)}%"></i></div><div class="dg"${isOpen?'':' hidden'}>`;
    u.ls.forEach((l,k)=>{
     const i=idx++,done=!pk&&S.done.includes(l.id),open=unlocked(i),cur=open&&!done;
     const cr=S.crowns[l.id]||0;
     h+=`<button class="dc ${done?'done':open?(cur?'cur':''):pk?'lock pl':'lock'}" data-lesson="${l.id}" aria-label="${l.title}${open?'':pk?' (Pro)':' (kilitli)'}">
-     <span class="di">${done?'⭐':open?l.icon:'🔒'}</span><span class="dt">${l.title}</span>
+     <span class="di">${done?'⭐':open||pk?l.icon:'🔒'}</span><span class="dt">${l.title}</span>
      <span class="dk">${open?[1,2,3].map(q=>`<i style="${cr>=q?'':'opacity:.25;filter:grayscale(1)'}">👑</i>`).join(''):pk?'<span class="ptag">PRO</span>':'Kilitli'}</span>${cur?'<span class="dgo">BAŞLA ▸</span>':''}</button>`;
    });
    const ncur=u.ls.filter((l,k)=>unlocked(idx-u.ls.length+k)&&!S.done.includes(l.id)).length,half=u.ls.length-ncur,fill=half%2===1;
